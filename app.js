@@ -306,30 +306,54 @@ function getRead() {
     // Fetch-based transport: the QL1 RPC drops some default HTTP clients,
     // which is a source of "missing response" errors in other frontends.
     class FetchProvider extends ethers.providers.StaticJsonRpcProvider {
-      async send(method, params) {
+      constructor(url, network) {
+        super(url, network);
+        this._queue = [];
+        this._flushScheduled = false;
+        this._nextId = 1;
+      }
+      // Batch all calls made in the same tick into one HTTP request.
+      // The QL1 RPC is slow per-request; batching is the big win.
+      send(method, params) {
+        return new Promise((resolve, reject) => {
+          this._queue.push({ method, params, resolve, reject });
+          if (!this._flushScheduled) {
+            this._flushScheduled = true;
+            setTimeout(() => this._flush(), 0);
+          }
+        });
+      }
+      async _flush() {
+        this._flushScheduled = false;
+        const batch = this._queue.splice(0);
+        if (!batch.length) return;
+        const payload = batch.map((b, i) => ({ jsonrpc: "2.0", id: i + 1, method: b.method, params: b.params }));
         let last;
         for (const url of CHAIN.rpcs) {
           try {
             const res = await fetch(url, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+              body: JSON.stringify(batch.length === 1 ? payload[0] : payload),
             });
             if (!res.ok) throw new Error("RPC HTTP " + res.status);
             const j = await res.json();
-            if (j.error) {
-              const err = new Error(j.error.message || "RPC error");
-              err.code = j.error.code;
-              err.data = j.error.data;
-              throw err;
-            }
-            return j.result;
-          } catch (e) {
-            last = e;
-            if (/execution reverted|revert/i.test(e.message || "")) throw e;
-          }
+            const arr = Array.isArray(j) ? j : [j];
+            const byId = {};
+            arr.forEach(r => { byId[r.id] = r; });
+            batch.forEach((b, i) => {
+              const r = byId[i + 1];
+              if (!r) { b.reject(new Error("RPC missing response")); return; }
+              if (r.error) {
+                const err = new Error(r.error.message || "RPC error");
+                err.code = r.error.code; err.data = r.error.data;
+                b.reject(err);
+              } else b.resolve(r.result);
+            });
+            return;
+          } catch (e) { last = e; }
         }
-        throw last;
+        batch.forEach(b => b.reject(last));
       }
     }
     readProvider = new FetchProvider(CHAIN.rpcs[0], CHAIN.id);
@@ -1073,7 +1097,7 @@ async function loadFarms() {
   const [len, totalAlloc, perBlock] = await Promise.all([
     rpcCall(() => chef.poolLength()), rpcCall(() => chef.totalAllocPoint()), rpcCall(() => chef.qswapPerBlock())]);
   const farms = [];
-  for (let pid = 0; pid < len.toNumber(); pid++) {
+  await Promise.all(Array.from({ length: len.toNumber() }, (_, pid) => (async () => {
     try {
       const info = await rpcCall(() => chef.poolInfo(pid));
       const lpAddr = info[0];
@@ -1087,7 +1111,8 @@ async function loadFarms() {
       farms.push({ pid, lpAddr, t0, t1, alloc: info[1].toNumber(), pr, totalLp, stakedLp,
         depositFeeBp: info[4] ? info[4].toNumber() : 0 });
     } catch (e) { /* skip broken pool */ }
-  }
+  })()));
+  farms.sort((a, b) => a.pid - b.pid);
   return { farms, totalAlloc: totalAlloc.toNumber(), perBlock };
 }
 async function farmApr(farm, totalAlloc, perBlock) {
@@ -1398,13 +1423,12 @@ function pageBridge() {
 async function loadLocks() {
   const c = contract(CONTRACTS.locker, LOCKER_ABI);
   const count = (await rpcCall(() => c.depositsCount())).toNumber();
+  const results = await Promise.all(Array.from({ length: count }, (_, i) =>
+    rpcCall(() => c.lockedToken(i)).then(l => ({ i, l })).catch(() => null)));
   const locks = [];
-  for (let i = 0; i < count; i++) {
-    try {
-      const l = await rpcCall(() => c.lockedToken(i));
-      if (l[0] === ethers.constants.AddressZero) continue;
-      locks.push({ id: i, token: l[0], withdrawer: l[1], amount: l[2], unlock: l[3].toNumber(), withdrawn: l[4] });
-    } catch (e) {}
+  for (const r of results) {
+    if (!r || r.l[0] === ethers.constants.AddressZero) continue;
+    locks.push({ id: r.i, token: r.l[0], withdrawer: r.l[1], amount: r.l[2], unlock: r.l[3].toNumber(), withdrawn: r.l[4] });
   }
   return locks.reverse();
 }
@@ -1489,11 +1513,10 @@ async function pageLocksMine() {
   try {
     const c = contract(CONTRACTS.locker, LOCKER_ABI);
     const ids = await rpcCall(() => c.getDepositsByWithdrawer(wallet.account));
-    const locks = [];
-    for (const id of ids) {
+    const locks = await Promise.all(ids.map(async id => {
       const l = await rpcCall(() => c.lockedToken(id));
-      locks.push({ id: id.toNumber(), token: l[0], withdrawer: l[1], amount: l[2], unlock: l[3].toNumber(), withdrawn: l[4] });
-    }
+      return { id: id.toNumber(), token: l[0], withdrawer: l[1], amount: l[2], unlock: l[3].toNumber(), withdrawn: l[4] };
+    }));
     const metas = {};
     await Promise.all([...new Set(locks.map(l => l.token.toLowerCase()))].map(async a => { metas[a] = await lockTokenMeta(a); }));
     const box = $("#lock-list"); if (!box) return;
