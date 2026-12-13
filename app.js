@@ -447,11 +447,18 @@ function fmtUnits(bn, decimals, dp) {
   if (Math.abs(n) < 0.000001) return fmtSmall(n);
   return n.toLocaleString("en-US", { maximumFractionDigits: dp == null ? 6 : dp });
 }
+const toastSeen = {};
 function toast(msg, kind, txHash) {
+  const key = (kind || "") + "|" + msg;
+  const now = Date.now();
+  if (!txHash && toastSeen[key] && now - toastSeen[key] < 4000) return;
+  toastSeen[key] = now;
+  const root = $("#toast-root");
+  while (root.children.length >= 3) root.firstChild.remove();
   const el = document.createElement("div");
   el.className = "toast " + (kind || "");
   el.innerHTML = esc(msg) + (txHash ? ' <a href="' + CHAIN.explorer + "/tx/" + esc(txHash) + '" target="_blank" rel="noopener">' + t("viewTx") + '</a>' : "");
-  $("#toast-root").appendChild(el);
+  root.appendChild(el);
   setTimeout(() => el.remove(), kind === "error" ? 12000 : 7000);
 }
 function friendlyError(e) {
@@ -1346,7 +1353,7 @@ async function farmApr(farm, totalAlloc, perBlock) {
   if (!tvl) return null;
   const stakedShare = parseFloat(ethers.utils.formatUnits(farm.stakedLp, 18)) / parseFloat(ethers.utils.formatUnits(farm.totalLp, 18));
   const stakedTvl = tvl * stakedShare;
-  const blocksPerYear = 365 * 24 * 3600 / 6.2; // QL1 ~6.2s blocks (measured 2026-12-13)
+  const blocksPerYear = 365 * 24 * 3600 / 5.4; // match original frontend blockInterval assumption (actual QL1 ~6.2s)
   const yearlyQswap = parseFloat(ethers.utils.formatUnits(perBlock, 18)) * (farm.alloc / totalAlloc) * blocksPerYear;
   const apr = stakedTvl > 0 ? (yearlyQswap * p.qswapUsd / stakedTvl) * 100 : null;
   return { apr, tvl, stakedTvl };
