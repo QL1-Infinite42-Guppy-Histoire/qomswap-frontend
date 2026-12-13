@@ -13,6 +13,7 @@ const CONTRACTS = {
   masterChef: "0x54fCb8fD3A1D6492E5f99c8db34B1Fba4B852990",
   multicall: "0x905F05Bf383F252Ac1d56Ff6177364970C0032B6",
   airdrop: "0x95c42C58863a682D53333e0FC1fF79041FCa779E",
+  locker: "0x1E7Fe378aD7df9ec7534a3443a2eF1e632dB4dd6",
 };
 const WQOM = "0xa26dfBF98Dd1A32FAe56A3D2B2D60A8a41b0bDF0";
 const QSWAP = "0x4AF41F453Ead00d1cc6Aa0b5B454bdeB102AFc8d";
@@ -92,6 +93,16 @@ const CHEF_ABI = [
   "function deposit(uint256,uint256)",
   "function withdraw(uint256,uint256)",
   "function emergencyWithdraw(uint256)",
+];
+const LOCKER_ABI = [
+  "function lockFee() view returns (uint256)",
+  "function depositsCount() view returns (uint256)",
+  "function lockedToken(uint256) view returns (address,address,uint256,uint256,bool)",
+  "function getDepositsByWithdrawer(address) view returns (uint256[])",
+  "function getDepositsByTokenAddress(address) view returns (uint256[])",
+  "function getTokenTotalLockedBalance(address) view returns (uint256)",
+  "function lockTokens(address,address,uint256,uint256) payable returns (uint256)",
+  "function withdrawTokens(uint256)",
 ];
 const AIRDROP_ABI = [
   "function eligible(address) view returns (uint256)",
@@ -1247,10 +1258,188 @@ function pageBridge() {
     "That is why it errors on QL1. No bridge contract for QL1 was found in the original frontend, so this page does not offer bridging rather than sending you into a broken flow.</div>" +
     '<p class="muted">To move assets between QL1 and other chains, use the bridge operated by your chain or wallet provider, and verify contract addresses independently.</p>');
 }
-function pageLocks() {
-  deadPage("Locks",
-    '<div class="warn-box">The original locks pages have no QL1 locker contract configured in the frontend, so locking from qomswap.com cannot work on QL1.</div>' +
-    '<p class="muted">If you need LP or token locking on QL1, a locker contract must be deployed and verified first. This frontend will wire it in once a contract address is confirmed.</p>');
+async function loadLocks() {
+  const c = contract(CONTRACTS.locker, LOCKER_ABI);
+  const count = (await rpcCall(() => c.depositsCount())).toNumber();
+  const locks = [];
+  for (let i = 0; i < count; i++) {
+    try {
+      const l = await rpcCall(() => c.lockedToken(i));
+      if (l[0] === ethers.constants.AddressZero) continue;
+      locks.push({ id: i, token: l[0], withdrawer: l[1], amount: l[2], unlock: l[3].toNumber(), withdrawn: l[4] });
+    } catch (e) {}
+  }
+  return locks.reverse();
+}
+async function lockTokenMeta(addr) {
+  const known = tokenByAddress(addr);
+  if (known) return known;
+  try {
+    const c = contract(addr, PAIR_ABI);
+    const [t0, t1] = await Promise.all([c.token0(), c.token1()]);
+    const a = tokenByAddress(t0), b = tokenByAddress(t1);
+    if (a && b) return { address: addr, symbol: a.symbol + "-" + b.symbol + " LP", name: "LP token", decimals: 18 };
+  } catch (e) {}
+  try {
+    const c = contract(addr, ERC20_ABI);
+    const [sym, dec] = await Promise.all([c.symbol(), c.decimals()]);
+    return { address: addr, symbol: String(sym).slice(0, 16), name: "", decimals: Number(dec) };
+  } catch (e) {
+    return { address: addr, symbol: shortAddr(addr), name: "", decimals: 18 };
+  }
+}
+async function pageLocks() {
+  const app = $("#app");
+  app.innerHTML = '<h1 class="page-title">Locker</h1><p class="page-sub">Lock LP and tokens until a set date</p>' +
+    '<div class="tabs"><a href="#/locks" class="active">All locks</a><a href="#/locks/mine">My locks</a><a href="#/locks/create">Create lock</a></div>' +
+    '<input class="search-input" id="lock-search" placeholder="Search by token or withdrawer address" style="max-width:560px;margin-bottom:16px">' +
+    '<div id="lock-list"><p class="muted center"><span class="spinner"></span> Loading locks from chain…</p></div>';
+  try {
+    const locks = await loadLocks();
+    const metas = {};
+    await Promise.all([...new Set(locks.map(l => l.token.toLowerCase()))].map(async a => {
+      metas[a] = await lockTokenMeta(a);
+    }));
+    function draw(filter) {
+      const box = $("#lock-list"); if (!box) return;
+      const f = (filter || "").trim().toLowerCase();
+      const now = Math.floor(Date.now() / 1000);
+      const rows = locks.filter(l => !f || l.token.toLowerCase().includes(f) || l.withdrawer.toLowerCase().includes(f) ||
+        (metas[l.token.toLowerCase()] && metas[l.token.toLowerCase()].symbol.toLowerCase().includes(f)));
+      if (!rows.length) { box.innerHTML = '<p class="muted center">No locks found.</p>'; return; }
+      box.innerHTML = '<div class="table-wrap"><table><thead><tr><th>#</th><th>Token</th><th>Amount</th><th>Withdrawer</th><th>Unlock date</th><th>Status</th><th></th></tr></thead><tbody>' +
+        rows.map(l => {
+          const meta = metas[l.token.toLowerCase()];
+          const status = l.withdrawn ? '<span class="badge grey">Withdrawn</span>'
+            : l.unlock <= now ? '<span class="badge">Unlocked</span>' : '<span class="badge grey">Locked</span>';
+          const mine = wallet.account && l.withdrawer.toLowerCase() === wallet.account.toLowerCase();
+          return "<tr><td>" + l.id + "</td><td><strong>" + esc(meta.symbol) + '</strong> <span class="muted small">' + shortAddr(l.token) + "</span></td>" +
+            "<td>" + fmtUnits(l.amount, meta.decimals) + "</td>" +
+            '<td><a href="' + CHAIN.explorer + "/address/" + esc(l.withdrawer) + '" target="_blank" rel="noopener">' + shortAddr(l.withdrawer) + "</a>" + (mine ? " (you)" : "") + "</td>" +
+            "<td>" + new Date(l.unlock * 1000).toLocaleString() + "</td><td>" + status + "</td>" +
+            "<td>" + (mine && !l.withdrawn && l.unlock <= now
+              ? '<button class="btn btn-sm btn-primary" data-withdraw="' + l.id + '">Withdraw</button>' : "") + "</td></tr>";
+        }).join("") + "</tbody></table></div>" +
+        '<p class="muted small" style="margin-top:12px">Locker: <a href="' + CHAIN.explorer + "/address/" + CONTRACTS.locker + '" target="_blank" rel="noopener">' + shortAddr(CONTRACTS.locker) + "</a> · " + locks.length + " locks</p>";
+      $$("[data-withdraw]").forEach(b => b.onclick = () => withdrawLock(parseInt(b.dataset.withdraw, 10)));
+    }
+    draw("");
+    $("#lock-search").addEventListener("input", e => draw(e.target.value));
+  } catch (e) {
+    const box = $("#lock-list");
+    if (box) box.innerHTML = '<div class="error-box">Could not load locks: ' + esc(friendlyError(e)) + "</div>";
+  }
+}
+async function withdrawLock(id) {
+  if (!requireWallet()) return;
+  try {
+    toast("Confirm withdraw in wallet…");
+    const tx = await contract(CONTRACTS.locker, LOCKER_ABI, wallet.signer).withdrawTokens(id);
+    const receipt = await tx.wait();
+    toast("Lock withdrawn.", "success", receipt.transactionHash);
+    render();
+  } catch (e) { toast(friendlyError(e), "error"); }
+}
+async function pageLocksMine() {
+  const app = $("#app");
+  app.innerHTML = '<h1 class="page-title">Locker</h1><p class="page-sub">Lock LP and tokens until a set date</p>' +
+    '<div class="tabs"><a href="#/locks">All locks</a><a href="#/locks/mine" class="active">My locks</a><a href="#/locks/create">Create lock</a></div>' +
+    '<div id="lock-list">' + (wallet.account
+      ? '<p class="muted center"><span class="spinner"></span> Loading your locks…</p>'
+      : '<p class="muted center">Connect wallet to see your locks.</p><p class="center"><button class="btn btn-primary" id="lock-connect">Connect Wallet</button></p>') + "</div>";
+  const cb = $("#lock-connect"); if (cb) cb.onclick = connectWallet;
+  if (!wallet.account) return;
+  try {
+    const c = contract(CONTRACTS.locker, LOCKER_ABI);
+    const ids = await rpcCall(() => c.getDepositsByWithdrawer(wallet.account));
+    const locks = [];
+    for (const id of ids) {
+      const l = await rpcCall(() => c.lockedToken(id));
+      locks.push({ id: id.toNumber(), token: l[0], withdrawer: l[1], amount: l[2], unlock: l[3].toNumber(), withdrawn: l[4] });
+    }
+    const metas = {};
+    await Promise.all([...new Set(locks.map(l => l.token.toLowerCase()))].map(async a => { metas[a] = await lockTokenMeta(a); }));
+    const box = $("#lock-list"); if (!box) return;
+    if (!locks.length) { box.innerHTML = '<p class="muted center">No locks for this wallet.</p>'; return; }
+    const now = Math.floor(Date.now() / 1000);
+    box.innerHTML = locks.reverse().map(l => {
+      const meta = metas[l.token.toLowerCase()];
+      return '<div class="position-row"><div><strong>#' + l.id + " · " + esc(meta.symbol) + "</strong>" +
+        '<div class="muted small">Amount ' + fmtUnits(l.amount, meta.decimals) + " · Unlock " + new Date(l.unlock * 1000).toLocaleString() +
+        " · " + (l.withdrawn ? "Withdrawn" : l.unlock <= now ? "Unlocked" : "Locked") + "</div></div>" +
+        (!l.withdrawn && l.unlock <= now ? '<button class="btn btn-primary" data-withdraw="' + l.id + '">Withdraw</button>' : "") + "</div>";
+    }).join("");
+    $$("[data-withdraw]").forEach(b => b.onclick = () => withdrawLock(parseInt(b.dataset.withdraw, 10)));
+  } catch (e) {
+    const box = $("#lock-list");
+    if (box) box.innerHTML = '<div class="error-box">' + esc(friendlyError(e)) + "</div>";
+  }
+}
+async function pageLockCreate() {
+  const app = $("#app");
+  let token = tokenByAddress(QSWAP);
+  app.innerHTML = '<div class="swap-wrap"><div class="tabs"><a href="#/locks">All locks</a><a href="#/locks/mine">My locks</a><a href="#/locks/create" class="active">Create lock</a></div>' +
+    '<div class="card"><h2 style="margin-top:0">Create Lock</h2>' +
+    '<p class="muted small">Tokens are held by the locker contract until the unlock date. Only the withdrawer can claim them after that.</p>' +
+    '<div id="lock-form"></div></div></div>';
+  let fee = null, balance = null;
+  function draw() {
+    const form = $("#lock-form"); if (!form) return;
+    form.innerHTML =
+      currencyBox("lock", token, form.dataset.amt || "", balance != null ? fmtUnits(balance, token.decimals, 6) : null) +
+      '<div class="setting-row"><span>Withdrawer</span></div>' +
+      '<input class="search-input" id="lock-withdrawer" placeholder="0x… (defaults to your wallet)" value="' + esc(form.dataset.withdrawer || "") + '">' +
+      '<div class="setting-row"><span>Unlock date</span><input type="datetime-local" id="lock-date" style="width:auto" value="' + esc(form.dataset.date || "") + '"></div>' +
+      '<div class="swap-details"><div class="row"><span>Lock fee</span><span>' + (fee != null ? fmtUnits(fee, 18, 0) + " QOM" : "—") + "</span></div></div>" +
+      '<div id="lock-msg"></div>' +
+      '<button class="btn btn-primary btn-block" id="lock-btn">' + (wallet.account ? "Lock" : "Connect Wallet") + "</button>";
+    $("#lock-token").onclick = () => openTokenSelect(t => {
+      if (t.native) { toast("Native QOM cannot be locked directly — wrap it to WQOM first (Swap QOM → WQOM).", "error"); return; }
+      token = t; balance = null; draw(); loadBalance();
+    });
+    $("#lock-amount").addEventListener("input", e => { form.dataset.amt = e.target.value; });
+    const mx = $("#lock-max");
+    if (mx) mx.onclick = () => { if (balance) { form.dataset.amt = ethers.utils.formatUnits(balance, token.decimals); $("#lock-amount").value = form.dataset.amt; } };
+    $("#lock-withdrawer").addEventListener("input", e => { form.dataset.withdrawer = e.target.value; });
+    $("#lock-date").addEventListener("input", e => { form.dataset.date = e.target.value; });
+    $("#lock-btn").onclick = submit;
+  }
+  async function loadBalance() {
+    if (!wallet.account) return;
+    try { balance = await tokenBalance(token, wallet.account); draw(); } catch (e) {}
+  }
+  async function submit() {
+    if (!wallet.account) return connectWallet();
+    if (!requireWallet()) return;
+    const form = $("#lock-form");
+    const amt = parseAmount(form.dataset.amt || "", token.decimals);
+    const withdrawer = (form.dataset.withdrawer || "").trim() || wallet.account;
+    const unlockTs = form.dataset.date ? Math.floor(new Date(form.dataset.date).getTime() / 1000) : 0;
+    const msg = $("#lock-msg");
+    if (!amt || amt.isZero()) { msg.innerHTML = '<div class="error-box">Enter a valid amount.</div>'; return; }
+    if (balance && amt.gt(balance)) { msg.innerHTML = '<div class="error-box">Amount exceeds your ' + esc(token.symbol) + " balance.</div>"; return; }
+    if (!ethers.utils.isAddress(withdrawer)) { msg.innerHTML = '<div class="error-box">Withdrawer is not a valid address.</div>'; return; }
+    if (!unlockTs || unlockTs <= Math.floor(Date.now() / 1000)) { msg.innerHTML = '<div class="error-box">Unlock date must be in the future.</div>'; return; }
+    const btn = $("#lock-btn"); btn.disabled = true;
+    try {
+      if (fee == null) fee = await rpcCall(() => contract(CONTRACTS.locker, LOCKER_ABI).lockFee());
+      btn.innerHTML = '<span class="spinner"></span> Checking approval…';
+      await ensureAllowance(token, CONTRACTS.locker, amt);
+      btn.innerHTML = '<span class="spinner"></span> Confirm lock in wallet…';
+      const tx = await contract(CONTRACTS.locker, LOCKER_ABI, wallet.signer)
+        .lockTokens(token.address, withdrawer, amt, unlockTs, { value: fee });
+      btn.innerHTML = '<span class="spinner"></span> Locking…';
+      const receipt = await tx.wait();
+      toast("Tokens locked until " + new Date(unlockTs * 1000).toLocaleString() + ".", "success", receipt.transactionHash);
+      location.hash = "#/locks/mine";
+    } catch (e) {
+      toast(friendlyError(e), "error");
+      btn.disabled = false; btn.textContent = "Lock";
+    }
+  }
+  draw();
+  try { fee = await rpcCall(() => contract(CONTRACTS.locker, LOCKER_ABI).lockFee()); draw(); } catch (e) {}
+  loadBalance();
 }
 function pageLaunchpad() {
   deadPage("Launchpad",
@@ -1288,6 +1477,8 @@ function render() {
   else if (page === "info") pageInfo();
   else if (page === "airdrop") pageAirdrop();
   else if (page === "bridge") pageBridge();
+  else if (page === "locks" && parts[1] === "mine") pageLocksMine();
+  else if (page === "locks" && parts[1] === "create") pageLockCreate();
   else if (page === "locks") pageLocks();
   else if (page === "launchpad") pageLaunchpad();
   else if (page === "create-token") pageCreateToken();
