@@ -192,3 +192,8 @@ footer{border-top:1px solid var(--border);background:rgba(39,38,44,.6)}
 .currency-input{font-size:26px}
 .tabs a{font-size:17px}
 @media(max-width:760px){.net-badge{display:none}.btn-connect{padding:9px 12px;font-size:14px}}
+
+.pct-row{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle}
+.pct-btn{background:transparent;color:var(--primary);border:1.5px solid var(--primary);
+  border-radius:16px;padding:3px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.pct-btn:active{background:var(--primary);color:#fff}

@@ -840,6 +840,11 @@ async function quoteSwap() {
       : "Could not get a quote: " + friendlyError(e);
   }
 }
+function pctButtons(id) {
+  return [25, 50, 75].map(p =>
+    '<button class="pct-btn" data-pct-for="' + id + '" data-pct="' + p + '">' + p + '%</button>').join("") +
+    '<button class="pct-btn" data-pct-for="' + id + '" data-pct="100">' + t("max") + "</button>";
+}
 function currencyBox(id, token, value, balance) {
   return '<div class="currency-box"><div class="currency-top">' +
     '<button class="token-select" id="' + id + '-token">' + tokenIcon(token) + esc(token.symbol) + " ▾</button>" +
@@ -859,7 +864,7 @@ async function pageSwap() {
     '<div class="swap-arrow"><button id="swap-flip" title="Flip">⇅</button></div>' +
     currencyBox("to", s.to, s.amountOut, null) +
     '<div id="swap-msg"></div><div class="swap-details" id="swap-details"></div>' +
-    '<button class="btn btn-primary btn-block" id="swap-btn">Enter an amount</button></div>' +
+    '<button class="btn btn-primary btn-block" id="swap-btn">' + t("enterAmount") + '</button></div>' +
     '<p class="muted small center" style="margin-top:16px">Router: <a href="' + CHAIN.explorer + "/address/" + CONTRACTS.router + '" target="_blank" rel="noopener">' + shortAddr(CONTRACTS.router) + "</a> · Fee 0.3%</p></div>";
   let balFrom = null, balTo = null;
   async function refreshBalances() {
@@ -869,16 +874,17 @@ async function pageSwap() {
       balTo = await tokenBalance(s.to, wallet.account);
       const fb = $("#from-amount"); if (!fb) return;
       fb.closest(".currency-box").querySelector(".currency-bottom span:last-child").innerHTML =
-        t("balance") + ": " + esc(fmtUnits(balFrom, s.from.decimals, 6)) + '<button class="max-btn" id="from-max">' + t("max") + '</button>';
+        t("balance") + ": " + esc(fmtUnits(balFrom, s.from.decimals, 6)) +
+        '<span class="pct-row">' + pctButtons("from") + "</span>";
       $("#to-amount").closest(".currency-box").querySelector(".currency-bottom span:last-child").textContent =
         t("balance") + ": " + fmtUnits(balTo, s.to.decimals, 6);
-      const mx = $("#from-max");
-      if (mx) mx.onclick = () => {
+      $$('[data-pct-for="from"]').forEach(b => b.onclick = () => {
         let v = balFrom;
         if (s.from.native) { const keep = ethers.utils.parseUnits("5000000", 18); v = balFrom.gt(keep) ? balFrom.sub(keep) : ethers.BigNumber.from(0); }
+        v = v.mul(parseInt(b.dataset.pct, 10)).div(100);
         s.amountIn = ethers.utils.formatUnits(v, s.from.decimals); s.exactIn = true;
         $("#from-amount").value = s.amountIn; updateQuote();
-      };
+      });
     } catch (e) {}
   }
   let quoteTimer = null;
@@ -1072,7 +1078,7 @@ async function pageAdd(params) {
     '<div class="swap-arrow"><button disabled>+</button></div>' +
     currencyBox("lb", s.b, s.amtB, null) +
     '<div id="liq-msg"></div><div class="swap-details" id="liq-details"></div>' +
-    '<button class="btn btn-primary btn-block" id="liq-btn">Enter amounts</button></div></div>';
+    '<button class="btn btn-primary btn-block" id="liq-btn">' + t("enterAmounts") + '</button></div></div>';
   let reserves = null, pairAddr = null, balA = null, balB = null;
   async function loadPair() {
     pairAddr = await getPairAddr(wrapAddr(s.a), wrapAddr(s.b)).catch(() => null);
@@ -1161,10 +1167,23 @@ async function pageAdd(params) {
       balB = await tokenBalance(s.b, wallet.account);
       const setBal = (id, bal, dec) => {
         const el = $("#" + id + "-amount");
-        if (el) el.closest(".currency-box").querySelector(".currency-bottom span:last-child").textContent =
-          t("balance") + ": " + fmtUnits(bal, dec, 6);
+        if (el) el.closest(".currency-box").querySelector(".currency-bottom span:last-child").innerHTML =
+          t("balance") + ": " + esc(fmtUnits(bal, dec, 6)) +
+          '<span class="pct-row">' + pctButtons(id) + "</span>";
       };
       setBal("la", balA, s.a.decimals); setBal("lb", balB, s.b.decimals);
+      [["la", () => balA, s.a, "a"], ["lb", () => balB, s.b, "b"]].forEach(([id, getBal, tok, which]) => {
+        $$('[data-pct-for="' + id + '"]').forEach(b => b.onclick = () => {
+          const bal = getBal(); if (!bal) return;
+          let v = bal;
+          if (tok.native) { const keep = ethers.utils.parseUnits("5000000", 18); v = bal.gt(keep) ? bal.sub(keep) : ethers.BigNumber.from(0); }
+          v = v.mul(parseInt(b.dataset.pct, 10)).div(100);
+          const str = ethers.utils.formatUnits(v, tok.decimals);
+          if (which === "a") { s.amtA = str; $("#la-amount").value = str; }
+          else { s.amtB = str; $("#lb-amount").value = str; }
+          onInput(which);
+        });
+      });
     } catch (e) {}
   }
   await loadPair();
