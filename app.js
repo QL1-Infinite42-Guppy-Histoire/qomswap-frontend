@@ -502,7 +502,7 @@ function tokenIcon(t) {
 
 async function openTokenSelect(onPick, excludeAddr) {
   openModal(
-    '<button class="icon-btn close" id="m-close">✕</button><h3>" + t("selectToken") + "</h3>' +
+    '<button class="icon-btn close" id="m-close">✕</button><h3>' + t("selectToken") + '</h3>' +
     '<input class="search-input" id="token-search" placeholder="' + t("searchToken") + '">' +
     '<div class="common-bases" id="common-bases"></div>' +
     '<div class="token-list" id="token-list"><p class="muted center">Loading…</p></div>');
@@ -554,12 +554,12 @@ async function openTokenSelect(onPick, excludeAddr) {
 }
 function openSettings() {
   openModal(
-    '<button class="icon-btn close" id="m-close">✕</button><h3>" + t("settings") + "</h3>' +
-    '<div class="setting-row"><span>" + t("slippage") + "</span><span><input id="set-slip" type="number" step="0.1" min="0.01" max="50" value="' + settings.slippage + '"> %</span></div>' +
+    '<button class="icon-btn close" id="m-close">✕</button><h3>' + t("settings") + '</h3>' +
+    '<div class="setting-row"><span>' + t("slippage") + '</span><span><input id="set-slip" type="number" step="0.1" min="0.01" max="50" value="' + settings.slippage + '"> %</span></div>' +
     '<div class="common-bases">' + [0.1, 0.5, 1, 3, 5].map(v => '<button class="chip" data-slip="' + v + '">' + v + "%</button>").join("") + "</div>" +
-    '<div class="setting-row"><span>" + t("deadline") + "</span><span><input id="set-dead" type="number" step="1" min="1" max="180" value="' + settings.deadlineMin + '"> min</span></div>' +
+    '<div class="setting-row"><span>' + t("deadline") + '</span><span><input id="set-dead" type="number" step="1" min="1" max="180" value="' + settings.deadlineMin + '"> min</span></div>' +
     '<p class="muted small">Taxed tokens (e.g. HAWKY) may need higher slippage. Approvals are for the exact amount only.</p>' +
-    '<button class="btn btn-primary btn-block" id="set-save">" + t("save") + "</button>');
+    '<button class="btn btn-primary btn-block" id="set-save">' + t("save") + '</button>');
   $("#m-close").onclick = closeModal;
   $$("[data-slip]").forEach(b => b.onclick = () => { $("#set-slip").value = b.dataset.slip; });
   $("#set-save").onclick = () => {
@@ -630,15 +630,15 @@ function currencyBox(id, token, value, balance) {
     '<button class="token-select" id="' + id + '-token">' + tokenIcon(token) + esc(token.symbol) + " ▾</button>" +
     '<input class="currency-input" id="' + id + '-amount" inputmode="decimal" placeholder="0.0" value="' + esc(value) + '">' +
     '</div><div class="currency-bottom"><span id="' + id + '-usd"></span><span>' +
-    (balance != null ? t("balance") + ": " + esc(balance) + '<button class="max-btn" id="' + id + '-max">" + t("max") + "</button>' : "") +
+    (balance != null ? t("balance") + ": " + esc(balance) + '<button class="max-btn" id="' + id + '-max">' + t("max") + '</button>' : "") +
     "</span></div></div>";
 }
 async function pageSwap() {
   const s = swapState;
   const app = $("#app");
   app.innerHTML =
-    '<div class="swap-wrap"><div class="tabs"><a href="#/swap" class="active">⇄ " + t("swap") + "</a><a href="#/liquidity">💧 " + t("liquidity") + "</a></div>' +
-    '<div class="card"><div class="swap-head"><h2>" + t("swap") + "</h2><button class="icon-btn" id="swap-settings" title="Settings">⚙</button></div>' +
+    '<div class="swap-wrap"><div class="tabs"><a href="#/swap" class="active">⇄ ' + t("swap") + '</a><a href="#/liquidity">💧 ' + t("liquidity") + '</a></div>' +
+    '<div class="card"><div class="swap-head"><h2>' + t("swap") + '</h2><button class="icon-btn" id="swap-settings" title="Settings">⚙</button></div>' +
     '<p class="muted small" style="margin:0 0 16px">Trade tokens in an instant</p>' +
     currencyBox("from", s.from, s.amountIn, null) +
     '<div class="swap-arrow"><button id="swap-flip" title="Flip">⇅</button></div>' +
@@ -654,7 +654,7 @@ async function pageSwap() {
       balTo = await tokenBalance(s.to, wallet.account);
       const fb = $("#from-amount"); if (!fb) return;
       fb.closest(".currency-box").querySelector(".currency-bottom span:last-child").innerHTML =
-        t("balance") + ": " + esc(fmtUnits(balFrom, s.from.decimals, 6)) + '<button class="max-btn" id="from-max">" + t("max") + "</button>';
+        t("balance") + ": " + esc(fmtUnits(balFrom, s.from.decimals, 6)) + '<button class="max-btn" id="from-max">' + t("max") + '</button>';
       $("#to-amount").closest(".currency-box").querySelector(".currency-bottom span:last-child").textContent =
         t("balance") + ": " + fmtUnits(balTo, s.to.decimals, 6);
       const mx = $("#from-max");
@@ -687,17 +687,17 @@ async function pageSwap() {
     const minOut = applySlippage(q.amounts[q.amounts.length - 1], true);
     const maxIn = applySlippage(q.amounts[0], false);
     let rows =
-      '<div class="row"><span>" + t("price") + "</span><span>1 ' + esc(s.from.symbol) + " = " + fmtNum(rate) + " " + esc(s.to.symbol) + "</span></div>" +
+      '<div class="row"><span>' + t("price") + '</span><span>1 ' + esc(s.from.symbol) + " = " + fmtNum(rate) + " " + esc(s.to.symbol) + "</span></div>" +
       (s.exactIn
-        ? '<div class="row"><span>" + t("minReceived") + "</span><span>' + fmtUnits(minOut, s.to.decimals) + " " + esc(s.to.symbol) + "</span></div>"
-        : '<div class="row"><span>" + t("maxSold") + "</span><span>' + fmtUnits(maxIn, s.from.decimals) + " " + esc(s.from.symbol) + "</span></div>") +
-      '<div class="row"><span>" + t("slippage") + "</span><span>' + settings.slippage + "%</span></div>";
+        ? '<div class="row"><span>' + t("minReceived") + '</span><span>' + fmtUnits(minOut, s.to.decimals) + " " + esc(s.to.symbol) + "</span></div>"
+        : '<div class="row"><span>' + t("maxSold") + '</span><span>' + fmtUnits(maxIn, s.from.decimals) + " " + esc(s.from.symbol) + "</span></div>") +
+      '<div class="row"><span>' + t("slippage") + '</span><span>' + settings.slippage + "%</span></div>";
     if (q.impact != null) {
       const cls = q.impact > 5 ? "impact-high" : q.impact > 1 ? "impact-med" : "";
-      rows += '<div class="row"><span>" + t("priceImpact") + "</span><span class="' + cls + '">' + q.impact.toFixed(2) + "%</span></div>";
+      rows += '<div class="row"><span>' + t("priceImpact") + '</span><span class="' + cls + '">' + q.impact.toFixed(2) + "%</span></div>";
       if (q.impact > 15) msg.innerHTML = '<div class="warn-box">Very high price impact. You may receive much less than the market price.</div>';
     }
-    if (q.path.length > 2) rows += '<div class="row"><span>" + t("route") + "</span><span>' + q.path.map(a => { const t = tokenByAddress(a); return t ? esc(t.symbol) : shortAddr(a); }).join(" → ") + "</span></div>";
+    if (q.path.length > 2) rows += '<div class="row"><span>' + t("route") + '</span><span>' + q.path.map(a => { const t = tokenByAddress(a); return t ? esc(t.symbol) : shortAddr(a); }).join(" → ") + "</span></div>";
     det.innerHTML = rows;
     const amtIn = q.amounts[0];
     if (!wallet.account) { btn.textContent = t("connect"); btn.disabled = false; }
@@ -807,14 +807,14 @@ async function knownPairs() {
 async function pageLiquidity() {
   const app = $("#app");
   app.innerHTML =
-    '<div class="swap-wrap" style="max-width:640px"><div class="tabs"><a href="#/swap">⇄ " + t("swap") + "</a><a href="#/liquidity" class="active">💧 " + t("liquidity") + "</a></div>' +
-    '<div class="card"><div class="swap-head"><h2>" + t("yourLiquidity") + "</h2></div>' +
+    '<div class="swap-wrap" style="max-width:640px"><div class="tabs"><a href="#/swap">⇄ ' + t("swap") + '</a><a href="#/liquidity" class="active">💧 ' + t("liquidity") + '</a></div>' +
+    '<div class="card"><div class="swap-head"><h2>' + t("yourLiquidity") + '</h2></div>' +
     '<p class="muted small">Remove liquidity to receive tokens back</p>' +
     '<div id="positions"><p class="muted center"><span class="spinner"></span> Loading positions…</p></div>' +
-    '<a class="btn btn-primary btn-block" href="#/add" style="display:block;text-align:center;margin-top:16px">+ " + t("addLiquidity") + "</a>' +
-    '<p class="center" style="margin-top:16px"><a href="#/find">" + t("importOther") + "</a></p></div></div>';
+    '<a class="btn btn-primary btn-block" href="#/add" style="display:block;text-align:center;margin-top:16px">+ ' + t("addLiquidity") + '</a>' +
+    '<p class="center" style="margin-top:16px"><a href="#/find">' + t("importOther") + '</a></p></div></div>';
   const box = $("#positions");
-  if (!wallet.account) { box.innerHTML = '<p class="muted center">" + t("connectToSee") + "</p>'; return; }
+  if (!wallet.account) { box.innerHTML = '<p class="muted center">' + t("connectToSee") + '</p>'; return; }
   try {
     const pairs = await knownPairs();
     const rows = [];
@@ -832,7 +832,7 @@ async function pageLiquidity() {
       } catch (e) {}
     }));
     if (!$("#positions")) return;
-    if (!rows.length) { box.innerHTML = '<p class="muted center">" + t("noLiquidity") + "</p>'; return; }
+    if (!rows.length) { box.innerHTML = '<p class="muted center">' + t("noLiquidity") + '</p>'; return; }
     box.innerHTML = rows.map((r, i) =>
       '<div class="position-row"><div><strong>' + esc(r.a.symbol) + " / " + esc(r.b.symbol) + '</strong>' +
       '<div class="muted small">Pooled ' + esc(r.a.symbol) + ": " + fmtUnits(r.amtA, r.a.decimals) +
@@ -850,8 +850,8 @@ async function pageAdd(params) {
   if (params && params[1]) { const t = tokenByAddress(params[1]); if (t) s.b = t; }
   const app = $("#app");
   app.innerHTML =
-    '<div class="swap-wrap"><p><a href="#/liquidity">← " + t("back") + "</a></p><div class="card">' +
-    '<div class="swap-head"><h2>" + t("addLiquidity") + "</h2><button class="icon-btn" id="liq-settings">⚙</button></div>' +
+    '<div class="swap-wrap"><p><a href="#/liquidity">← ' + t("back") + '</a></p><div class="card">' +
+    '<div class="swap-head"><h2>' + t("addLiquidity") + '</h2><button class="icon-btn" id="liq-settings">⚙</button></div>' +
     '<p class="muted small">Receive LP tokens and earn 0.3% trading fees</p>' +
     currencyBox("la", s.a, s.amtA, null) +
     '<div class="swap-arrow"><button disabled>+</button></div>' +
@@ -879,7 +879,7 @@ async function pageAdd(params) {
     let rows = "";
     if (reserves) {
       const price = parseFloat(ethers.utils.formatUnits(reserves.rB, s.b.decimals)) / parseFloat(ethers.utils.formatUnits(reserves.rA, s.a.decimals));
-      rows += '<div class="row"><span>" + t("poolPrice") + "</span><span>1 ' + esc(s.a.symbol) + " = " + fmtNum(price) + " " + esc(s.b.symbol) + "</span></div>";
+      rows += '<div class="row"><span>' + t("poolPrice") + '</span><span>1 ' + esc(s.a.symbol) + " = " + fmtNum(price) + " " + esc(s.b.symbol) + "</span></div>";
     } else if (pairAddr) rows += '<div class="row"><span>Pool</span><span>Empty pool — you set the initial price</span></div>';
     else rows += '<div class="row"><span>Pool</span><span>New pool — you set the initial price</span></div>';
     det.innerHTML = rows;
@@ -958,8 +958,8 @@ async function pageRemove(params) {
   const pairAddr = params && params[0];
   const app = $("#app");
   if (!pairAddr || !/^0x[a-fA-F0-9]{40}$/.test(pairAddr)) { location.hash = "#/liquidity"; return; }
-  app.innerHTML = '<div class="swap-wrap"><p><a href="#/liquidity">← " + t("back") + "</a></p><div class="card">' +
-    '<div class="swap-head"><h2>" + t("removeLiquidity") + "</h2><button class="icon-btn" id="rm-settings">⚙</button></div>' +
+  app.innerHTML = '<div class="swap-wrap"><p><a href="#/liquidity">← ' + t("back") + '</a></p><div class="card">' +
+    '<div class="swap-head"><h2>' + t("removeLiquidity") + '</h2><button class="icon-btn" id="rm-settings">⚙</button></div>' +
     '<div id="rm-body"><p class="muted center"><span class="spinner"></span> Loading pool…</p></div></div></div>';
   $("#rm-settings").onclick = openSettings;
   try {
@@ -981,7 +981,7 @@ async function pageRemove(params) {
         '<input type="range" class="range" id="rm-range" min="0" max="100" value="' + pct + '">' +
         '<div class="pct-row">' + [25, 50, 75, 100].map(v => '<button class="chip" data-pct="' + v + '">' + v + "%</button>").join("") + "</div>" +
         '<div class="swap-details">' +
-        '<div class="row"><span>" + t("youReceive") + "</span><span>' + fmtUnits(out0, t0.decimals) + " " + esc(t0.symbol) + "</span></div>" +
+        '<div class="row"><span>' + t("youReceive") + '</span><span>' + fmtUnits(out0, t0.decimals) + " " + esc(t0.symbol) + "</span></div>" +
         '<div class="row"><span></span><span>' + fmtUnits(out1, t1.decimals) + " " + esc(t1.symbol) + "</span></div></div>" +
         '<button class="btn btn-primary btn-block" id="rm-btn"' + (bal.isZero() || pct === 0 ? " disabled" : "") + ">" +
         (!wallet.account ? "Connect Wallet" : bal.isZero() ? "No LP balance" : "Remove") + "</button>";
@@ -1034,7 +1034,7 @@ function pageFind() {
   let a = NATIVE, b = tokenByAddress(QUSDT);
   const app = $("#app");
   function draw(result) {
-    app.innerHTML = '<div class="swap-wrap"><p><a href="#/liquidity">← " + t("back") + "</a></p><div class="card">' +
+    app.innerHTML = '<div class="swap-wrap"><p><a href="#/liquidity">← ' + t("back") + '</a></p><div class="card">' +
       "<h2>" + t("importPool") + "</h2><p class=\"muted small\">Select two tokens to find an existing pool</p>" +
       '<div class="currency-box"><div class="currency-top"><button class="token-select" id="find-a">' + tokenIcon(a) + esc(a.symbol) + " ▾</button></div></div>" +
       '<div class="swap-arrow"><button disabled>+</button></div>' +
@@ -1111,7 +1111,7 @@ async function farmApr(farm, totalAlloc, perBlock) {
 }
 async function pageFarms() {
   const app = $("#app");
-  app.innerHTML = '<h1 class="page-title">🌾 ' + t("farms") + '</h1><p class="page-sub">' + t("farmsSub") + "</p>" +
+  app.innerHTML = '<h1 class="page-title">🌾 ' + t("farms") + '</h1><p class="page-sub">' + t("farmsSub") + '</p>' +
     '<div id="farm-list"><p class="muted center"><span class="spinner"></span> Loading farms from chain…</p></div>';
   try {
     const { farms, totalAlloc, perBlock } = await loadFarms();
@@ -1132,22 +1132,22 @@ async function pageFarms() {
     list.innerHTML = '<div class="farm-grid">' + cards.map(({ f, aprInfo, pending, staked, canHarvest, lpBal }) =>
       '<div class="farm-card"><div class="farm-head"><div class="farm-title">' + tokenIcon(f.t0) + tokenIcon(f.t1) +
       esc(f.t0.symbol) + " / " + esc(f.t1.symbol) + ' <span class="badge grey">×' + (f.alloc / 10).toFixed(1) + "</span></div>" +
-      '<a href="#/add/' + esc(f.t0.address) + "/" + esc(f.t1.address) + '">" + t("getLp") + "</a></div>' +
+      '<a href="#/add/' + esc(f.t0.address) + "/" + esc(f.t1.address) + '">' + t("getLp") + '</a></div>' +
       '<div class="farm-stats">' +
-      '<div class="stat"><div class="label">" + t("apr") + "</div><div class="value">' + (aprInfo && aprInfo.apr != null ? fmtNum(aprInfo.apr, 2) + "%" : "—") + "</div></div>" +
-      '<div class="stat"><div class="label">" + t("tvl") + "</div><div class="value">' + (aprInfo ? fmtUsd(aprInfo.tvl) : "—") + "</div></div>" +
-      '<div class="stat"><div class="label">" + t("stakedTvl") + "</div><div class="value">' + (aprInfo ? fmtUsd(aprInfo.stakedTvl) : "—") + "</div></div>" +
-      '<div class="stat"><div class="label">" + t("depositFee") + "</div><div class="value">' + (f.depositFeeBp / 100) + "%</div></div></div>" +
+      '<div class="stat"><div class="label">' + t("apr") + '</div><div class="value">' + (aprInfo && aprInfo.apr != null ? fmtNum(aprInfo.apr, 2) + "%" : "—") + "</div></div>" +
+      '<div class="stat"><div class="label">' + t("tvl") + '</div><div class="value">' + (aprInfo ? fmtUsd(aprInfo.tvl) : "—") + "</div></div>" +
+      '<div class="stat"><div class="label">' + t("stakedTvl") + '</div><div class="value">' + (aprInfo ? fmtUsd(aprInfo.stakedTvl) : "—") + "</div></div>" +
+      '<div class="stat"><div class="label">' + t("depositFee") + '</div><div class="value">' + (f.depositFeeBp / 100) + "%</div></div></div>" +
       '<div class="farm-actions">' +
-      '<div class="action-box"><div class="label">QSWAP " + t("earned") + "</div><div class="amount">' + (pending ? fmtUnits(pending, 18) : "0") + "</div>" +
-      '<button class="btn btn-primary" data-harvest="' + f.pid + '"' + (!pending || pending.isZero() || canHarvest === false ? " disabled" : "") + ">" + t("harvest") + "</button>" +
+      '<div class="action-box"><div class="label">QSWAP ' + t("earned") + '</div><div class="amount">' + (pending ? fmtUnits(pending, 18) : "0") + "</div>" +
+      '<button class="btn btn-primary" data-harvest="' + f.pid + '"' + (!pending || pending.isZero() || canHarvest === false ? " disabled" : "") + '">' + t("harvest") + '</button>' +
       (canHarvest === false && pending && !pending.isZero() ? '<div class="muted small" style="margin-top:8px">Harvest interval not reached yet.</div>' : "") + "</div>" +
       '<div class="action-box"><div class="label">' + esc(f.t0.symbol) + "-" + esc(f.t1.symbol) + ' LP Staked</div><div class="amount">' + fmtUnits(staked, 18) + "</div>" +
       (wallet.account
         ? '<button class="btn" data-unstake="' + f.pid + '"' + (staked.isZero() ? " disabled" : "") + ">−</button> " +
-          '<button class="btn btn-secondary" data-stake="' + f.pid + '">" + t("stake") + "</button>' +
-          '<div class="muted small" style="margin-top:8px">" + t("walletLp") + ": ' + (lpBal ? fmtUnits(lpBal, 18) : "—") + "</div>"
-        : '<button class="btn btn-primary" data-connect="1">" + t("connect") + "</button>') +
+          '<button class="btn btn-secondary" data-stake="' + f.pid + '">' + t("stake") + '</button>' +
+          '<div class="muted small" style="margin-top:8px">' + t("walletLp") + ': ' + (lpBal ? fmtUnits(lpBal, 18) : "—") + "</div>"
+        : '<button class="btn btn-primary" data-connect="1">' + t("connect") + '</button>') +
       "</div></div></div>").join("") + "</div>" +
       '<p class="muted small" style="margin-top:16px">MasterChef: <a href="' + CHAIN.explorer + "/address/" + CONTRACTS.masterChef + '" target="_blank" rel="noopener">' + shortAddr(CONTRACTS.masterChef) +
       "</a> · Emission " + fmtUnits(perBlock, 18, 4) + " QSWAP/block · APR is an estimate from current prices and staked TVL.</p>";
@@ -1172,7 +1172,7 @@ function openStakeModal(card, isStake) {
   openModal('<button class="icon-btn close" id="m-close">✕</button><h3>' + (isStake ? "Stake" : "Unstake") + " LP tokens</h3>" +
     '<div class="currency-box"><div class="currency-top"><span class="token-select">' + esc(f.t0.symbol) + "-" + esc(f.t1.symbol) + " LP</span>" +
     '<input class="currency-input" id="stake-amt" inputmode="decimal" placeholder="0.0"></div>' +
-    '<div class="currency-bottom"><span></span><span>Balance: ' + fmtUnits(maxBal, 18) + '<button class="max-btn" id="stake-max">" + t("max") + "</button></span></div></div>' +
+    '<div class="currency-bottom"><span></span><span>Balance: ' + fmtUnits(maxBal, 18) + '<button class="max-btn" id="stake-max">' + t("max") + '</button></span></div></div>' +
     '<div class="pct-row">' + [25, 50, 75, 100].map(v => '<button class="chip" data-pct="' + v + '">' + v + "%</button>").join("") + "</div>" +
     '<button class="btn btn-primary btn-block" id="stake-confirm">Confirm</button>');
   $("#m-close").onclick = closeModal;
@@ -1243,8 +1243,8 @@ async function pageHome() {
   app.innerHTML =
     '<div class="hero"><h1>' + t("heroTitle1") + '<br><span class="grad">' + t("heroTitle2") + "</span></h1>" +
     "<p>" + t("heroSub") + "</p>" +
-    '<a class="btn btn-primary" href="#/swap" style="padding:16px 32px;font-size:18px">" + t("tradeNow") + "</a> ' +
-    '<a class="btn" href="#/farms" style="padding:16px 32px;font-size:18px">" + t("earnNow") + "</a></div>' +
+    '<a class="btn btn-primary" href="#/swap" style="padding:16px 32px;font-size:18px">' + t("tradeNow") + '</a> ' +
+    '<a class="btn" href="#/farms" style="padding:16px 32px;font-size:18px">' + t("earnNow") + '</a></div>' +
     '<div class="stat-cards" id="home-stats"><div class="card"><div class="stat"><div class="label">Loading</div><div class="value"><span class="spinner"></span></div></div></div></div>' +
     '<div class="feature-grid">' +
     '<div class="card"><h3>Swap</h3><p class="muted">Trade any QL1 token with 0.3% fees paid to liquidity providers.</p><a href="#/swap">Swap →</a></div>' +
@@ -1275,8 +1275,8 @@ async function pageHome() {
 }
 async function pageInfo() {
   const app = $("#app");
-  app.innerHTML = '<h1 class="page-title">📊 " + t("info") + "</h1><p class="page-sub">Pools and tokens on QomSwap (QL1)</p>' +
-    '<div class="tabs"><a href="#/info" class="active">" + t("pools") + "</a><a href="#/info/tokens">" + t("token") + "</a></div>' +
+  app.innerHTML = '<h1 class="page-title">📊 ' + t("info") + '</h1><p class="page-sub">Pools and tokens on QomSwap (QL1)</p>' +
+    '<div class="tabs"><a href="#/info" class="active">' + t("pools") + '</a><a href="#/info/tokens">' + t("token") + '</a></div>' +
     '<div id="info-body"><p class="muted center"><span class="spinner"></span> Loading pools from chain…</p></div>';
   try {
     const pairs = await knownPairs();
@@ -1312,8 +1312,8 @@ async function pageInfo() {
 }
 async function pageInfoTokens() {
   const app = $("#app");
-  app.innerHTML = '<h1 class="page-title">📊 " + t("info") + "</h1><p class="page-sub">Pools and tokens on QomSwap (QL1)</p>' +
-    '<div class="tabs"><a href="#/info">" + t("pools") + "</a><a href="#/info/tokens" class="active">" + t("token") + "</a></div>' +
+  app.innerHTML = '<h1 class="page-title">📊 ' + t("info") + '</h1><p class="page-sub">Pools and tokens on QomSwap (QL1)</p>' +
+    '<div class="tabs"><a href="#/info">' + t("pools") + '</a><a href="#/info/tokens" class="active">' + t("token") + '</a></div>' +
     '<div id="info-body"><p class="muted center"><span class="spinner"></span> Loading token prices…</p></div>';
   try {
     const toks = allTokens().filter(t => !t.native);
@@ -1342,11 +1342,11 @@ async function pageInfoTokens() {
 /* ---------- airdrop & legacy pages ---------- */
 async function pageAirdrop() {
   const app = $("#app");
-  app.innerHTML = '<div class="swap-wrap"><div class="card center"><h2>🪂 " + t("airdrop") + "</h2>' +
+  app.innerHTML = '<div class="swap-wrap"><div class="card center"><h2>🪂 ' + t("airdrop") + '</h2>' +
     '<p class="muted">Check your eligibility status</p>' +
     '<input class="search-input" id="air-addr" placeholder="0x… wallet address" value="' + esc(wallet.account || "") + '">' +
     '<div id="air-result" style="margin-top:16px"></div>' +
-    '<button class="btn btn-primary btn-block" id="air-check" style="margin-top:16px">" + t("checkEligibility") + "</button></div></div>';
+    '<button class="btn btn-primary btn-block" id="air-check" style="margin-top:16px">' + t("checkEligibility") + '</button></div></div>';
   async function check() {
     const addr = $("#air-addr").value.trim();
     const box = $("#air-result");
@@ -1364,7 +1364,7 @@ async function pageAirdrop() {
         box.innerHTML = '<p>Already claimed: <strong>' + fmtUnits(eligible, tok ? tok.decimals : 18) + " " + esc(sym) + "</strong></p>";
       } else {
         box.innerHTML = '<p>You can claim your airdrop: <strong>' + fmtUnits(eligible, tok ? tok.decimals : 18) + " " + esc(sym) + "</strong></p>" +
-          '<button class="btn btn-secondary btn-block" id="air-claim">" + t("claim") + "</button>';
+          '<button class="btn btn-secondary btn-block" id="air-claim">' + t("claim") + '</button>';
         $("#air-claim").onclick = async () => {
           if (!requireWallet()) return;
           if (wallet.account.toLowerCase() !== addr.toLowerCase()) {
@@ -1427,8 +1427,8 @@ async function lockTokenMeta(addr) {
 }
 async function pageLocks() {
   const app = $("#app");
-  app.innerHTML = '<h1 class="page-title">🔒 ' + t("locks") + '</h1><p class="page-sub">' + t("lockerSub") + "</p>" +
-    '<div class="tabs"><a href="#/locks" class="active">" + t("allLocks") + "</a><a href="#/locks/mine">" + t("myLocks") + "</a><a href="#/locks/create">" + t("createLock") + "</a></div>' +
+  app.innerHTML = '<h1 class="page-title">🔒 ' + t("locks") + '</h1><p class="page-sub">' + t("lockerSub") + '</p>' +
+    '<div class="tabs"><a href="#/locks" class="active">' + t("allLocks") + '</a><a href="#/locks/mine">' + t("myLocks") + '</a><a href="#/locks/create">' + t("createLock") + '</a></div>' +
     '<input class="search-input" id="lock-search" placeholder="' + t("searchLock") + '" style="max-width:560px;margin-bottom:16px">' +
     '<div id="lock-list"><p class="muted center"><span class="spinner"></span> Loading locks from chain…</p></div>';
   try {
@@ -1443,19 +1443,19 @@ async function pageLocks() {
       const now = Math.floor(Date.now() / 1000);
       const rows = locks.filter(l => !f || l.token.toLowerCase().includes(f) || l.withdrawer.toLowerCase().includes(f) ||
         (metas[l.token.toLowerCase()] && metas[l.token.toLowerCase()].symbol.toLowerCase().includes(f)));
-      if (!rows.length) { box.innerHTML = '<p class="muted center">" + t("noLocks") + "</p>'; return; }
-      box.innerHTML = '<div class="table-wrap"><table><thead><tr><th>#</th><th>" + t("token") + "</th><th>" + t("amount") + "</th><th>" + t("withdrawer") + "</th><th>" + t("unlockDate") + "</th><th>" + t("status") + "</th><th></th></tr></thead><tbody>' +
+      if (!rows.length) { box.innerHTML = '<p class="muted center">' + t("noLocks") + '</p>'; return; }
+      box.innerHTML = '<div class="table-wrap"><table><thead><tr><th>#</th><th>' + t("token") + '</th><th>' + t("amount") + '</th><th>' + t("withdrawer") + '</th><th>' + t("unlockDate") + '</th><th>' + t("status") + '</th><th></th></tr></thead><tbody>' +
         rows.map(l => {
           const meta = metas[l.token.toLowerCase()];
-          const status = l.withdrawn ? '<span class="badge grey">" + t("withdrawn") + "</span>'
-            : l.unlock <= now ? '<span class="badge">" + t("unlocked") + "</span>' : '<span class="badge grey">" + t("locked") + "</span>';
+          const status = l.withdrawn ? '<span class="badge grey">' + t("withdrawn") + '</span>'
+            : l.unlock <= now ? '<span class="badge">' + t("unlocked") + '</span>' : '<span class="badge grey">' + t("locked") + '</span>';
           const mine = wallet.account && l.withdrawer.toLowerCase() === wallet.account.toLowerCase();
           return "<tr><td>" + l.id + "</td><td><strong>" + esc(meta.symbol) + '</strong> <span class="muted small">' + shortAddr(l.token) + "</span></td>" +
             "<td>" + fmtUnits(l.amount, meta.decimals) + "</td>" +
             '<td><a href="' + CHAIN.explorer + "/address/" + esc(l.withdrawer) + '" target="_blank" rel="noopener">' + shortAddr(l.withdrawer) + "</a>" + (mine ? " (you)" : "") + "</td>" +
             "<td>" + new Date(l.unlock * 1000).toLocaleString() + "</td><td>" + status + "</td>" +
             "<td>" + (mine && !l.withdrawn && l.unlock <= now
-              ? '<button class="btn btn-sm btn-primary" data-withdraw="' + l.id + '">" + t("withdraw") + "</button>' : "") + "</td></tr>";
+              ? '<button class="btn btn-sm btn-primary" data-withdraw="' + l.id + '">' + t("withdraw") + '</button>' : "") + "</td></tr>";
         }).join("") + "</tbody></table></div>" +
         '<p class="muted small" style="margin-top:12px">Locker: <a href="' + CHAIN.explorer + "/address/" + CONTRACTS.locker + '" target="_blank" rel="noopener">' + shortAddr(CONTRACTS.locker) + "</a> · " + locks.length + " locks</p>";
       $$("[data-withdraw]").forEach(b => b.onclick = () => withdrawLock(parseInt(b.dataset.withdraw, 10)));
@@ -1479,8 +1479,8 @@ async function withdrawLock(id) {
 }
 async function pageLocksMine() {
   const app = $("#app");
-  app.innerHTML = '<h1 class="page-title">🔒 ' + t("locks") + '</h1><p class="page-sub">' + t("lockerSub") + "</p>" +
-    '<div class="tabs"><a href="#/locks">" + t("allLocks") + "</a><a href="#/locks/mine" class="active">" + t("myLocks") + "</a><a href="#/locks/create">" + t("createLock") + "</a></div>' +
+  app.innerHTML = '<h1 class="page-title">🔒 ' + t("locks") + '</h1><p class="page-sub">' + t("lockerSub") + '</p>' +
+    '<div class="tabs"><a href="#/locks">' + t("allLocks") + '</a><a href="#/locks/mine" class="active">' + t("myLocks") + '</a><a href="#/locks/create">' + t("createLock") + '</a></div>' +
     '<div id="lock-list">' + (wallet.account
       ? '<p class="muted center"><span class="spinner"></span> Loading your locks…</p>'
       : '<p class="muted center">Connect wallet to see your locks.</p><p class="center"><button class="btn btn-primary" id="lock-connect">Connect Wallet</button></p>') + "</div>";
@@ -1504,7 +1504,7 @@ async function pageLocksMine() {
       return '<div class="position-row"><div><strong>#' + l.id + " · " + esc(meta.symbol) + "</strong>" +
         '<div class="muted small">Amount ' + fmtUnits(l.amount, meta.decimals) + " · Unlock " + new Date(l.unlock * 1000).toLocaleString() +
         " · " + (l.withdrawn ? "Withdrawn" : l.unlock <= now ? "Unlocked" : "Locked") + "</div></div>" +
-        (!l.withdrawn && l.unlock <= now ? '<button class="btn btn-primary" data-withdraw="' + l.id + '">" + t("withdraw") + "</button>' : "") + "</div>";
+        (!l.withdrawn && l.unlock <= now ? '<button class="btn btn-primary" data-withdraw="' + l.id + '">' + t("withdraw") + '</button>' : "") + "</div>";
     }).join("");
     $$("[data-withdraw]").forEach(b => b.onclick = () => withdrawLock(parseInt(b.dataset.withdraw, 10)));
   } catch (e) {
@@ -1515,8 +1515,8 @@ async function pageLocksMine() {
 async function pageLockCreate() {
   const app = $("#app");
   let token = tokenByAddress(QSWAP);
-  app.innerHTML = '<div class="swap-wrap"><div class="tabs"><a href="#/locks">" + t("allLocks") + "</a><a href="#/locks/mine">" + t("myLocks") + "</a><a href="#/locks/create" class="active">" + t("createLock") + "</a></div>' +
-    '<div class="card"><h2 style="margin-top:0">" + t("createLock") + "</h2>' +
+  app.innerHTML = '<div class="swap-wrap"><div class="tabs"><a href="#/locks">' + t("allLocks") + '</a><a href="#/locks/mine">' + t("myLocks") + '</a><a href="#/locks/create" class="active">' + t("createLock") + '</a></div>' +
+    '<div class="card"><h2 style="margin-top:0">' + t("createLock") + '</h2>' +
     '<p class="muted small">Tokens are held by the locker contract until the unlock date. Only the withdrawer can claim them after that.</p>' +
     '<div id="lock-form"></div></div></div>';
   let fee = null, balance = null;
@@ -1524,10 +1524,10 @@ async function pageLockCreate() {
     const form = $("#lock-form"); if (!form) return;
     form.innerHTML =
       currencyBox("lock", token, form.dataset.amt || "", balance != null ? fmtUnits(balance, token.decimals, 6) : null) +
-      '<div class="setting-row"><span>" + t("withdrawer") + "</span></div>' +
+      '<div class="setting-row"><span>' + t("withdrawer") + '</span></div>' +
       '<input class="search-input" id="lock-withdrawer" placeholder="0x… (defaults to your wallet)" value="' + esc(form.dataset.withdrawer || "") + '">' +
-      '<div class="setting-row"><span>" + t("unlockDate") + "</span><input type="datetime-local" id="lock-date" style="width:auto" value="' + esc(form.dataset.date || "") + '"></div>' +
-      '<div class="swap-details"><div class="row"><span>" + t("lockFee") + "</span><span>' + (fee != null ? fmtUnits(fee, 18, 0) + " QOM" : "—") + "</span></div></div>" +
+      '<div class="setting-row"><span>' + t("unlockDate") + '</span><input type="datetime-local" id="lock-date" style="width:auto" value="' + esc(form.dataset.date || "") + '"></div>' +
+      '<div class="swap-details"><div class="row"><span>' + t("lockFee") + '</span><span>' + (fee != null ? fmtUnits(fee, 18, 0) + " QOM" : "—") + "</span></div></div>" +
       '<div id="lock-msg"></div>' +
       '<button class="btn btn-primary btn-block" id="lock-btn">' + (wallet.account ? t("lock") : t("connect")) + "</button>";
     $("#lock-token").onclick = () => openTokenSelect(t => {
