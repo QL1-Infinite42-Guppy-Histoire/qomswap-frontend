@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QomSwap</title>
+<meta name="description" content="QomSwap — trade, earn and win crypto on QL1. Community-built frontend.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="nav-left">
+    <a class="logo" href="#/">
+      <span class="logo-mark">Q</span><span class="logo-text">QomSwap</span>
+    </a>
+    <nav class="main-nav">
+      <div class="nav-item has-menu">
+        <button class="nav-link" data-nav="trade">Trade</button>
+        <div class="nav-menu">
+          <a href="#/swap">Swap</a>
+          <a href="#/liquidity">Liquidity</a>
+        </div>
+      </div>
+      <div class="nav-item has-menu">
+        <button class="nav-link" data-nav="earn">Earn</button>
+        <div class="nav-menu">
+          <a href="#/farms">Farms</a>
+          <a href="#/pools">Pools</a>
+        </div>
+      </div>
+      <div class="nav-item has-menu">
+        <button class="nav-link" data-nav="more">More</button>
+        <div class="nav-menu">
+          <a href="#/info">Info</a>
+          <a href="#/airdrop">Airdrop</a>
+          <a href="#/bridge">Bridge</a>
+          <a href="#/locks">Locks</a>
+          <a href="#/launchpad">Launchpad</a>
+          <a href="#/create-token">Create Token</a>
+          <a href="#/auctions">Auctions</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="nav-right">
+    <span id="qswap-price" class="qswap-price" title="QSWAP price"></span>
+    <span id="net-badge" class="net-badge">QL1</span>
+    <button id="connect-btn" class="btn btn-primary btn-connect">Connect Wallet</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">QomSwap</div>
+      <p class="muted">Community-built frontend for QomSwap on QL1. Not official. Always verify contract addresses before signing.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#/swap">Swap</a>
+      <a href="#/liquidity">Liquidity</a>
+      <a href="#/farms">Farms</a>
+      <a href="#/info">Info</a>
+      <a href="https://scan.qom.network" target="_blank" rel="noopener">Explorer</a>
+    </div>
+  </div>
+</footer>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
