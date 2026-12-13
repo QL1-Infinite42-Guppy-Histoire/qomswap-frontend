@@ -849,7 +849,7 @@ function currencyBox(id, token, value, balance) {
   return '<div class="currency-box"><div class="currency-top">' +
     '<button class="token-select" id="' + id + '-token">' + tokenIcon(token) + esc(token.symbol) + " ▾</button>" +
     '<input class="currency-input" id="' + id + '-amount" inputmode="decimal" placeholder="0.0" value="' + esc(value) + '">' +
-    '</div><div class="currency-bottom"><span id="' + id + '-usd"></span><span>' +
+    '</div><div class="currency-bottom"><span class="pct-row" id="' + id + '-pct"></span><span id="' + id + '-usd"></span><span>' +
     (balance != null ? t("balance") + ": " + esc(balance) + '<button class="max-btn" id="' + id + '-max">' + t("max") + '</button>' : "") +
     "</span></div></div>";
 }
@@ -867,6 +867,18 @@ async function pageSwap() {
     '<button class="btn btn-primary btn-block" id="swap-btn">' + t("enterAmount") + '</button></div>' +
     '<p class="muted small center" style="margin-top:16px">Router: <a href="' + CHAIN.explorer + "/address/" + CONTRACTS.router + '" target="_blank" rel="noopener">' + shortAddr(CONTRACTS.router) + "</a> · Fee 0.3%</p></div>";
   let balFrom = null, balTo = null;
+  const pctEl = $("#from-pct");
+  if (pctEl) {
+    pctEl.innerHTML = pctButtons("from");
+    $$('[data-pct-for="from"]').forEach(b => b.onclick = () => {
+      if (!balFrom) { toast(t("connect"), "error"); return; }
+      let v = balFrom;
+      if (s.from.native) { const keep = ethers.utils.parseUnits("5000000", 18); v = balFrom.gt(keep) ? balFrom.sub(keep) : ethers.BigNumber.from(0); }
+      v = v.mul(parseInt(b.dataset.pct, 10)).div(100);
+      s.amountIn = ethers.utils.formatUnits(v, s.from.decimals); s.exactIn = true;
+      $("#from-amount").value = s.amountIn; updateQuote();
+    });
+  }
   async function refreshBalances() {
     if (!wallet.account) return;
     try {
@@ -874,17 +886,9 @@ async function pageSwap() {
       balTo = await tokenBalance(s.to, wallet.account);
       const fb = $("#from-amount"); if (!fb) return;
       fb.closest(".currency-box").querySelector(".currency-bottom span:last-child").innerHTML =
-        t("balance") + ": " + esc(fmtUnits(balFrom, s.from.decimals, 6)) +
-        '<span class="pct-row">' + pctButtons("from") + "</span>";
+        t("balance") + ": " + esc(fmtUnits(balFrom, s.from.decimals, 6));
       $("#to-amount").closest(".currency-box").querySelector(".currency-bottom span:last-child").textContent =
         t("balance") + ": " + fmtUnits(balTo, s.to.decimals, 6);
-      $$('[data-pct-for="from"]').forEach(b => b.onclick = () => {
-        let v = balFrom;
-        if (s.from.native) { const keep = ethers.utils.parseUnits("5000000", 18); v = balFrom.gt(keep) ? balFrom.sub(keep) : ethers.BigNumber.from(0); }
-        v = v.mul(parseInt(b.dataset.pct, 10)).div(100);
-        s.amountIn = ethers.utils.formatUnits(v, s.from.decimals); s.exactIn = true;
-        $("#from-amount").value = s.amountIn; updateQuote();
-      });
     } catch (e) {}
   }
   let quoteTimer = null;
@@ -1080,6 +1084,22 @@ async function pageAdd(params) {
     '<div id="liq-msg"></div><div class="swap-details" id="liq-details"></div>' +
     '<button class="btn btn-primary btn-block" id="liq-btn">' + t("enterAmounts") + '</button></div></div>';
   let reserves = null, pairAddr = null, balA = null, balB = null;
+  [["la", () => balA, () => s.a, "a"], ["lb", () => balB, () => s.b, "b"]].forEach(([id, getBal, getTok, which]) => {
+    const el = $("#" + id + "-pct");
+    if (!el) return;
+    el.innerHTML = pctButtons(id);
+    $$('[data-pct-for="' + id + '"]').forEach(b => b.onclick = () => {
+      const bal = getBal(), tok = getTok();
+      if (!bal) { toast(t("connect"), "error"); return; }
+      let v = bal;
+      if (tok.native) { const keep = ethers.utils.parseUnits("5000000", 18); v = bal.gt(keep) ? bal.sub(keep) : ethers.BigNumber.from(0); }
+      v = v.mul(parseInt(b.dataset.pct, 10)).div(100);
+      const str = ethers.utils.formatUnits(v, tok.decimals);
+      if (which === "a") { s.amtA = str; $("#la-amount").value = str; }
+      else { s.amtB = str; $("#lb-amount").value = str; }
+      onInput(which);
+    });
+  });
   async function loadPair() {
     pairAddr = await getPairAddr(wrapAddr(s.a), wrapAddr(s.b)).catch(() => null);
     reserves = null;
@@ -1168,22 +1188,9 @@ async function pageAdd(params) {
       const setBal = (id, bal, dec) => {
         const el = $("#" + id + "-amount");
         if (el) el.closest(".currency-box").querySelector(".currency-bottom span:last-child").innerHTML =
-          t("balance") + ": " + esc(fmtUnits(bal, dec, 6)) +
-          '<span class="pct-row">' + pctButtons(id) + "</span>";
+          t("balance") + ": " + esc(fmtUnits(bal, dec, 6));
       };
       setBal("la", balA, s.a.decimals); setBal("lb", balB, s.b.decimals);
-      [["la", () => balA, s.a, "a"], ["lb", () => balB, s.b, "b"]].forEach(([id, getBal, tok, which]) => {
-        $$('[data-pct-for="' + id + '"]').forEach(b => b.onclick = () => {
-          const bal = getBal(); if (!bal) return;
-          let v = bal;
-          if (tok.native) { const keep = ethers.utils.parseUnits("5000000", 18); v = bal.gt(keep) ? bal.sub(keep) : ethers.BigNumber.from(0); }
-          v = v.mul(parseInt(b.dataset.pct, 10)).div(100);
-          const str = ethers.utils.formatUnits(v, tok.decimals);
-          if (which === "a") { s.amtA = str; $("#la-amount").value = str; }
-          else { s.amtB = str; $("#lb-amount").value = str; }
-          onInput(which);
-        });
-      });
     } catch (e) {}
   }
   await loadPair();
