@@ -253,7 +253,7 @@ Object.assign(I18N.en, {
   loadingPools:"Loading pools…", loadingTokens:"Loading tokens…", searching:"Searching…",
   invalidAddress:"Enter a valid address.", invalidAmount:"Enter a valid amount.",
   futureDate:"Unlock date must be in the future.", invalidWithdrawer:"Withdrawer is not a valid address.",
-  tradeInstant:"Trade tokens in an instant", noTokens:"No tokens found.", footerNote:"Community-built frontend for QomSwap on QL1. Not official. Always verify contract addresses before signing.",
+  tradeInstant:"Trade tokens in an instant", noTokens:"No tokens found.", posValue:"Position value", inWallet:"In wallet", stakedInFarm:"Staked in farm", pooled:"Pooled", share:"Share", netDeposited:"Net deposited (est.)", gainEst:"Change vs deposited (est., incl. fees & price moves)", feeNote:"Fees are not paid separately: they grow the pooled amounts. The estimate compares current pooled amounts with net deposits from explorer history.", loadingPositions:"Loading positions…", couldNotLoad:"Could not load positions: ", footerNote:"Community-built frontend for QomSwap on QL1. Not official. Always verify contract addresses before signing.",
 });
 Object.assign(I18N.ja, {
   qomPrice:"QOM価格", qswapPrice:"QSWAP価格", tradingPairs:"取引ペア数", farmStakedTvl:"ファーム預かり総額",
@@ -286,7 +286,7 @@ Object.assign(I18N.ja, {
   loadingPools:"プールを読み込み中…", loadingTokens:"トークンを読み込み中…", searching:"検索中…",
   invalidAddress:"有効なアドレスを入力してください。", invalidAmount:"有効な金額を入力してください。",
   futureDate:"解除日は未来の日付にしてください。", invalidWithdrawer:"受取人のアドレスが有効ではありません。",
-  tradeInstant:"トークンをすぐに取引", noTokens:"トークンが見つかりません。", footerNote:"QL1上のQomSwap向け、コミュニティによる開発のフロントエンドです。公式ではありません。署名前にコントラクトアドレスを必ず確認してください。",
+  tradeInstant:"トークンをすぐに取引", noTokens:"トークンが見つかりません。", posValue:"ポジション現在価値", inWallet:"ウォレット保有", stakedInFarm:"ファーム預け分", pooled:"プール内", share:"シェア", netDeposited:"純入金額（推定）", gainEst:"入金との差分（推定、手数料と価格変動を含む）", feeNote:"手数料は別払いではなく、プール内の量が増える形で反映されます。推定は現在のプール内量と、エクスプローラ履歴からの純入金額の比較です。", loadingPositions:"ポジション読み込み中…", couldNotLoad:"ポジションを読み込めませんでした: ", footerNote:"QL1上のQomSwap向け、コミュニティによる開発のフロントエンドです。公式ではありません。署名前にコントラクトアドレスを必ず確認してください。",
 });
 Object.assign(I18N.zh, {
   qomPrice:"QOM 价格", qswapPrice:"QSWAP 价格", tradingPairs:"交易对", farmStakedTvl:"农场质押总额",
@@ -319,7 +319,7 @@ Object.assign(I18N.zh, {
   loadingPools:"正在加载矿池…", loadingTokens:"正在加载代币…", searching:"搜索中…",
   invalidAddress:"请输入有效地址。", invalidAmount:"请输入有效金额。",
   futureDate:"解锁日期必须是未来时间。", invalidWithdrawer:"提取人地址无效。",
-  tradeInstant:"即时交易代币", noTokens:"未找到代币。", footerNote:"QL1 上 QomSwap 的社区开发前端。非官方。签名前请务必核实合约地址。",
+  tradeInstant:"即时交易代币", noTokens:"未找到代币。", posValue:"仓位当前价值", inWallet:"钱包持有", stakedInFarm:"农场质押", pooled:"池内", share:"份额", netDeposited:"净存入（估算）", gainEst:"与存入的差额（估算，含手续费与价格变动）", feeNote:"手续费不单独支付，而是使池内数量增长。估算将当前池内数量与浏览器历史中的净存入比较。", loadingPositions:"正在加载仓位…", couldNotLoad:"无法加载仓位: ", footerNote:"QL1 上 QomSwap 的社区开发前端。非官方。签名前请务必核实合约地址。",
 });
 Object.assign(I18N.ko, {
   qomPrice:"QOM 가격", qswapPrice:"QSWAP 가격", tradingPairs:"거래 쌍", farmStakedTvl:"팜 예치 총액",
@@ -352,7 +352,7 @@ Object.assign(I18N.ko, {
   loadingPools:"풀 불러오는 중…", loadingTokens:"토큰 불러오는 중…", searching:"검색 중…",
   invalidAddress:"유효한 주소를 입력하세요.", invalidAmount:"유효한 금액을 입력하세요.",
   futureDate:"해제일은 미래여야 합니다.", invalidWithdrawer:"수령인 주소가 유효하지 않습니다.",
-  tradeInstant:"토큰을 즉시 거래", noTokens:"토큰이 없습니다.", footerNote:"QL1 QomSwap용 커뮤니티 개발 프론트엔드입니다. 공식이 아닙니다. 서명 전에 컨트랙트 주소를 꼭 확인하세요.",
+  tradeInstant:"토큰을 즉시 거래", noTokens:"토큰이 없습니다.", posValue:"포지션 현재 가치", inWallet:"지갑 보유", stakedInFarm:"팜 예치분", pooled:"풀 내", share:"지분", netDeposited:"순입금액 (추정)", gainEst:"입금과의 차이 (추정, 수수료와 가격 변동 포함)", feeNote:"수수료는 별도 지급이 아니라 풀 내 수량이 늘어나는 형태로 반영됩니다. 추정은 현재 풀 내 수량과 탐색기 기록의 순입금액을 비교한 것입니다.", loadingPositions:"포지션 불러오는 중…", couldNotLoad:"포지션을 불러올 수 없습니다: ", footerNote:"QL1 QomSwap용 커뮤니티 개발 프론트엔드입니다. 공식이 아닙니다. 서명 전에 컨트랙트 주소를 꼭 확인하세요.",
 });
 Object.assign(I18N.es, {
   qomPrice:"Precio QOM", qswapPrice:"Precio QSWAP", tradingPairs:"Pares de trading", farmStakedTvl:"TVL en granjas",
@@ -385,7 +385,7 @@ Object.assign(I18N.es, {
   loadingPools:"Cargando pools…", loadingTokens:"Cargando tokens…", searching:"Buscando…",
   invalidAddress:"Ingresa una dirección válida.", invalidAmount:"Ingresa un monto válido.",
   futureDate:"La fecha de desbloqueo debe ser futura.", invalidWithdrawer:"El beneficiario no es válido.",
-  tradeInstant:"Opera tokens al instante", noTokens:"No se encontraron tokens.", footerNote:"Frontend de QomSwap en QL1 desarrollado por la comunidad. No oficial. Verifica siempre las direcciones antes de firmar.",
+  tradeInstant:"Opera tokens al instante", noTokens:"No se encontraron tokens.", posValue:"Valor actual de la posición", inWallet:"En la cartera", stakedInFarm:"En la granja", pooled:"En el pool", share:"Participación", netDeposited:"Depósito neto (est.)", gainEst:"Diferencia vs depósito (est., incl. comisiones y precio)", feeNote:"Las comisiones no se pagan aparte: hacen crecer las cantidades del pool. La estimación compara las cantidades actuales con el depósito neto del historial del explorador.", loadingPositions:"Cargando posiciones…", couldNotLoad:"No se pudieron cargar las posiciones: ", footerNote:"Frontend de QomSwap en QL1 desarrollado por la comunidad. No oficial. Verifica siempre las direcciones antes de firmar.",
 });
 
 let lang = localStorage.getItem("qomswap-lang") || (navigator.language || "en").slice(0, 2);
@@ -1036,44 +1036,94 @@ async function knownPairs() {
   knownPairs.cache = out;
   return out;
 }
+async function netDeposited(user, pair, tokenAddr, decimals) {
+  // Net token amount user sent to the pair minus received back (explorer history).
+  try {
+    const url = CHAIN.explorer + "/api/v2/addresses/" + user +
+      "/token-transfers?type=ERC-20&token=" + tokenAddr;
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = await res.json();
+    let net = 0;
+    const u = user.toLowerCase(), pr = pair.toLowerCase();
+    for (const it of (data.items || [])) {
+      const from = (it.from && it.from.hash || "").toLowerCase();
+      const to = (it.to && it.to.hash || "").toLowerCase();
+      const val = parseFloat(ethers.utils.formatUnits(it.total.value, decimals));
+      if (from === u && to === pr) net += val;
+      else if (from === pr && to === u) net -= val;
+    }
+    return net;
+  } catch (e) { return null; }
+}
 async function pageLiquidity() {
   const app = $("#app");
   app.innerHTML =
     '<div class="swap-wrap" style="max-width:640px"><div class="tabs"><a href="#/swap">⇄ ' + t("swap") + '</a><a href="#/liquidity" class="active">💧 ' + t("liquidity") + '</a></div>' +
     '<div class="card"><div class="swap-head"><h2>' + t("yourLiquidity") + '</h2></div>' +
     '<p class="muted small">' + t("removeNote") + '</p>' +
-    '<div id="positions"><p class="muted center"><span class="spinner"></span> Loading positions…</p></div>' +
+    '<div id="positions"><p class="muted center"><span class="spinner"></span> ' + t("loadingPositions") + '</p></div>' +
     '<a class="btn btn-primary btn-block" href="#/add" style="display:block;text-align:center;margin-top:16px">+ ' + t("addLiquidity") + '</a>' +
     '<p class="center" style="margin-top:16px"><a href="#/find">' + t("importOther") + '</a></p></div></div>';
   const box = $("#positions");
   if (!wallet.account) { box.innerHTML = '<p class="muted center">' + t("connectToSee") + '</p>'; return; }
   try {
-    const pairs = await knownPairs();
+    const [pairs, farmData] = await Promise.all([knownPairs(), loadFarms().catch(() => ({ farms: [] }))]);
+    const chef = contract(CONTRACTS.masterChef, CHEF_ABI);
+    const stakedByPair = {};
+    await Promise.all((farmData.farms || []).map(async f => {
+      try {
+        const ui = await rpcCall(() => chef.userInfo(f.pid, wallet.account));
+        if (ui && !ui[0].isZero()) stakedByPair[f.lpAddr.toLowerCase()] = ui[0];
+      } catch (e) {}
+    }));
     const rows = [];
     await Promise.all(pairs.map(async ({ pair, a, b }) => {
       try {
         const lp = contract(pair, PAIR_ABI);
         const bal = await rpcCall(() => lp.balanceOf(wallet.account));
-        if (bal.isZero()) return;
+        const staked = stakedByPair[pair.toLowerCase()] || ethers.BigNumber.from(0);
+        const totalLpHeld = bal.add(staked);
+        if (totalLpHeld.isZero()) return;
         const [total, pr] = await Promise.all([lp.totalSupply(), pairReserves(pair)]);
-        const share = total.isZero() ? 0 : parseFloat(ethers.utils.formatUnits(bal, 18)) / parseFloat(ethers.utils.formatUnits(total, 18));
+        const share = total.isZero() ? 0 : parseFloat(ethers.utils.formatUnits(totalLpHeld, 18)) / parseFloat(ethers.utils.formatUnits(total, 18));
         const aIs0 = pr.token0.toLowerCase() === wrapAddr(a).toLowerCase();
         const rA = aIs0 ? pr.reserve0 : pr.reserve1, rB = aIs0 ? pr.reserve1 : pr.reserve0;
-        rows.push({ pair, a, b, bal, share,
-          amtA: rA.mul(bal).div(total), amtB: rB.mul(bal).div(total) });
+        const amtA = rA.mul(totalLpHeld).div(total), amtB = rB.mul(totalLpHeld).div(total);
+        const [pA, pB, depA, depB] = await Promise.all([
+          tokenUsdPrice(a).catch(() => null), tokenUsdPrice(b).catch(() => null),
+          netDeposited(wallet.account, pair, wrapAddr(a), a.decimals),
+          netDeposited(wallet.account, pair, wrapAddr(b), b.decimals)]);
+        const amtAf = parseFloat(ethers.utils.formatUnits(amtA, a.decimals));
+        const amtBf = parseFloat(ethers.utils.formatUnits(amtB, b.decimals));
+        const valueUsd = (pA != null && pB != null) ? amtAf * pA + amtBf * pB : null;
+        const depUsd = (depA != null && depB != null && pA != null && pB != null)
+          ? depA * pA + depB * pB : null;
+        rows.push({ pair, a, b, bal, staked, share, amtA, amtB, valueUsd, depA, depB, depUsd });
       } catch (e) {}
     }));
     if (!$("#positions")) return;
     if (!rows.length) { box.innerHTML = '<p class="muted center">' + t("noLiquidity") + '</p>'; return; }
-    box.innerHTML = rows.map((r, i) =>
-      '<div class="position-row"><div><strong>' + esc(r.a.symbol) + " / " + esc(r.b.symbol) + '</strong>' +
-      '<div class="muted small">Pooled ' + esc(r.a.symbol) + ": " + fmtUnits(r.amtA, r.a.decimals) +
-      " · Pooled " + esc(r.b.symbol) + ": " + fmtUnits(r.amtB, r.b.decimals) +
-      " · Share " + (r.share * 100).toFixed(4) + "%</div></div>" +
-      '<span><a class="btn btn-sm" href="#/add/' + esc(r.a.address) + "/" + esc(r.b.address) + '">Add</a> ' +
-      '<a class="btn btn-sm btn-secondary" href="#/remove/' + esc(r.pair) + '">Remove</a></span></div>').join("");
+    rows.sort((x, y) => (y.valueUsd || 0) - (x.valueUsd || 0));
+    box.innerHTML = rows.map(r => {
+      const gain = (r.valueUsd != null && r.depUsd != null && r.depUsd > 0)
+        ? r.valueUsd - r.depUsd : null;
+      return '<div class="position-row"><div><strong>' + esc(r.a.symbol) + " / " + esc(r.b.symbol) + "</strong>" +
+      (r.valueUsd != null ? ' <span class="pos-value">' + fmtUsd(r.valueUsd) + "</span>" : "") +
+      '<div class="muted small">' + t("pooled") + " " + esc(r.a.symbol) + ": " + fmtUnits(r.amtA, r.a.decimals) +
+      " · " + t("pooled") + " " + esc(r.b.symbol) + ": " + fmtUnits(r.amtB, r.b.decimals) +
+      " · " + t("share") + " " + (r.share * 100).toFixed(4) + "%</div>" +
+      '<div class="muted small">' + t("inWallet") + ": " + fmtUnits(r.bal, 18) + " LP" +
+      (r.staked.isZero() ? "" : " · " + t("stakedInFarm") + ": " + fmtUnits(r.staked, 18) + " LP") + "</div>" +
+      (r.depUsd != null && r.depUsd > 0
+        ? '<div class="muted small">' + t("netDeposited") + ": " + fmtUsd(r.depUsd) +
+          (gain != null ? " · " + t("gainEst") + ": " + (gain >= 0 ? "+" : "") + fmtUsd(gain) : "") + "</div>"
+        : "") +
+      '</div><span><a class="btn btn-sm" href="#/add/' + esc(r.a.address) + "/" + esc(r.b.address) + '">' + t("add") + '</a> ' +
+      '<a class="btn btn-sm btn-secondary" href="#/remove/' + esc(r.pair) + '">' + t("remove") + "</a></span></div>";
+    }).join("") + '<p class="muted small" style="margin-top:12px">' + t("feeNote") + "</p>";
   } catch (e) {
-    if ($("#positions")) box.innerHTML = '<div class="error-box">Could not load positions: ' + esc(friendlyError(e)) + "</div>";
+    if ($("#positions")) box.innerHTML = '<div class="error-box">' + t("couldNotLoad") + esc(friendlyError(e)) + "</div>";
   }
 }
 async function pageAdd(params) {
