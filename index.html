@@ -5,45 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QomSwap</title>
 <meta name="description" content="QomSwap — trade, earn and win crypto on QL1. Community-built frontend.">
+<link rel="icon" href="assets/qomswap.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header id="topbar">
   <div class="nav-left">
     <a class="logo" href="#/">
-      <span class="logo-mark">Q</span><span class="logo-text">QomSwap</span>
+      <img class="logo-img" src="assets/qomswap.png" alt="QomSwap"><span class="logo-text">QomSwap</span>
     </a>
     <nav class="main-nav">
       <div class="nav-item has-menu">
-        <button class="nav-link" data-nav="trade">Trade</button>
+        <button class="nav-link" data-nav="trade" data-i18n="trade">Trade</button>
         <div class="nav-menu">
-          <a href="#/swap">Swap</a>
-          <a href="#/liquidity">Liquidity</a>
+          <a href="#/swap" data-i18n="swap">Swap</a>
+          <a href="#/liquidity" data-i18n="liquidity">Liquidity</a>
         </div>
       </div>
       <div class="nav-item has-menu">
-        <button class="nav-link" data-nav="earn">Earn</button>
+        <button class="nav-link" data-nav="earn" data-i18n="earn">Earn</button>
         <div class="nav-menu">
-          <a href="#/farms">Farms</a>
-          <a href="#/pools">Pools</a>
+          <a href="#/farms" data-i18n="farms">Farms</a>
+          <a href="#/pools" data-i18n="pools">Pools</a>
         </div>
       </div>
       <div class="nav-item has-menu">
-        <button class="nav-link" data-nav="more">More</button>
+        <button class="nav-link" data-nav="more" data-i18n="more">More</button>
         <div class="nav-menu">
-          <a href="#/info">Info</a>
-          <a href="#/airdrop">Airdrop</a>
-          <a href="#/bridge">Bridge</a>
-          <a href="#/locks">Locks</a>
-          <a href="#/launchpad">Launchpad</a>
-          <a href="#/create-token">Create Token</a>
-          <a href="#/auctions">Auctions</a>
+          <a href="#/info" data-i18n="info">Info</a>
+          <a href="#/airdrop" data-i18n="airdrop">Airdrop</a>
+          <a href="#/bridge" data-i18n="bridge">Bridge</a>
+          <a href="#/locks" data-i18n="locks">Locks</a>
+          <a href="#/launchpad" data-i18n="launchpad">Launchpad</a>
+          <a href="#/create-token" data-i18n="createToken">Create Token</a>
+          <a href="#/auctions" data-i18n="auctions">Auctions</a>
         </div>
       </div>
     </nav>
   </div>
   <div class="nav-right">
     <span id="qswap-price" class="qswap-price" title="QSWAP price"></span>
+    <select id="lang-select" class="lang-select" aria-label="Language">
+      <option value="en">EN</option><option value="ja">日本語</option><option value="zh">中文</option>
+      <option value="ko">한국어</option><option value="es">ES</option>
+    </select>
     <span id="net-badge" class="net-badge">QL1</span>
     <button id="connect-btn" class="btn btn-primary btn-connect">Connect Wallet</button>
   </div>
@@ -58,10 +63,10 @@
       <p class="muted">Community-built frontend for QomSwap on QL1. Not official. Always verify contract addresses before signing.</p>
     </div>
     <div class="footer-links">
-      <a href="#/swap">Swap</a>
-      <a href="#/liquidity">Liquidity</a>
-      <a href="#/farms">Farms</a>
-      <a href="#/info">Info</a>
+      <a href="#/swap" data-i18n="swap">Swap</a>
+      <a href="#/liquidity" data-i18n="liquidity">Liquidity</a>
+      <a href="#/farms" data-i18n="farms">Farms</a>
+      <a href="#/info" data-i18n="info">Info</a>
       <a href="https://scan.qom.network" target="_blank" rel="noopener">Explorer</a>
     </div>
   </div>
