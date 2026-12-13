@@ -507,7 +507,7 @@ function closeModal() { $("#modal-root").innerHTML = ""; }
 const TOKEN_LOGOS = {
   "NATIVE": "assets/qom.png",
   "0xa26dfbf98dd1a32fae56a3d2b2d60a8a41b0bdf0": "assets/qom.png",
-  "0x4af41f453ead00d1cc6aa0b5b454bdeb102afc8d": "assets/qomswap.png",
+  "0x4af41f453ead00d1cc6aa0b5b454bdeb102afc8d": "assets/qomswap.png?v=1797126938",
   "0xc276b91c0e8d10260af7b67009d2683bb7776308": "assets/usdt.png",
   "0xb0a125e9673dc8e12bbcd0769c1257cf4a836d54": "assets/usdc.png",
   "0x8cb00ee173ae1c35d66118b7e08a69a0d4da06f2": "assets/dai.png",
