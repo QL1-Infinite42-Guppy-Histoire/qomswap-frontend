@@ -242,7 +242,7 @@ Object.assign(I18N.en, {
   lockerNote:"Tokens are held by the locker contract until the unlock date. Only the withdrawer can claim them after that.",
   connectLocks:"Connect wallet to see your locks.", noMyLocks:"No locks for this wallet.",
   createPool:"Create pool", noPool:"No pool found for this pair.",
-  selectTwo:"" + t("selectTwo") + "",
+  selectTwo:"Select two tokens to find an existing pool",
   addNote:"Receive LP tokens and earn 0.3% trading fees", removeNote:"Remove liquidity to receive tokens back",
   swapNote:"Taxed tokens (e.g. HAWKY) may need higher slippage. Approvals are for the exact amount only.",
   highImpact:"Very high price impact. You may receive much less than the market price.",
