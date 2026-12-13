@@ -1156,7 +1156,7 @@ async function pageFarms() {
     const list = $("#farm-list"); if (!list) return;
     list.innerHTML = '<div class="farm-grid">' + cards.map(({ f, aprInfo, pending, staked, canHarvest, lpBal }) =>
       '<div class="farm-card"><div class="farm-head"><div class="farm-title">' + tokenIcon(f.t0) + tokenIcon(f.t1) +
-      esc(f.t0.symbol) + " / " + esc(f.t1.symbol) + ' <span class="badge grey">×' + (f.alloc / 10).toFixed(1) + "</span></div>" +
+      esc(f.t0.symbol) + " / " + esc(f.t1.symbol) + "</div>" +
       '<a href="#/add/' + esc(f.t0.address) + "/" + esc(f.t1.address) + '">' + t("getLp") + '</a></div>' +
       '<div class="farm-stats">' +
       '<div class="stat"><div class="label">' + t("apr") + '</div><div class="value">' + (aprInfo && aprInfo.apr != null ? fmtNum(aprInfo.apr, 2) + "%" : "—") + "</div></div>" +
