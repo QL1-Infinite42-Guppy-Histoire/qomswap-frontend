@@ -249,14 +249,22 @@ const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function shortAddr(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : ""; }
+function fmtSmall(x) {
+  // Full decimal notation for tiny prices: 3.3e-9 -> 0.00000000330
+  const ax = Math.abs(x);
+  const decimals = Math.min(18, Math.max(6, -Math.floor(Math.log10(ax)) + 2));
+  let str = x.toFixed(decimals);
+  if (str.includes(".")) str = str.replace(/0+$/, "").replace(/\.$/, "");
+  return str;
+}
 function fmtNum(x, dp) {
   if (x == null || !isFinite(x)) return "—";
-  if (x !== 0 && Math.abs(x) < 0.0001) return x.toExponential(2);
+  if (x !== 0 && Math.abs(x) < 0.0001) return fmtSmall(x);
   return x.toLocaleString("en-US", { maximumFractionDigits: dp == null ? 6 : dp });
 }
 function fmtUsd(x) {
   if (x == null || !isFinite(x)) return "—";
-  if (x !== 0 && Math.abs(x) < 0.01) return "$" + x.toExponential(2);
+  if (x !== 0 && Math.abs(x) < 0.01) return "$" + fmtSmall(x);
   return "$" + x.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }
 function parseAmount(str, decimals) {
@@ -268,7 +276,7 @@ function fmtUnits(bn, decimals, dp) {
   const s = ethers.utils.formatUnits(bn, decimals);
   const n = parseFloat(s);
   if (n === 0) return "0";
-  if (Math.abs(n) < 0.000001) return n.toExponential(2);
+  if (Math.abs(n) < 0.000001) return fmtSmall(n);
   return n.toLocaleString("en-US", { maximumFractionDigits: dp == null ? 6 : dp });
 }
 function toast(msg, kind, txHash) {
