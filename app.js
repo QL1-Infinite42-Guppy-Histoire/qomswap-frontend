@@ -1129,7 +1129,7 @@ async function farmApr(farm, totalAlloc, perBlock) {
   if (!tvl) return null;
   const stakedShare = parseFloat(ethers.utils.formatUnits(farm.stakedLp, 18)) / parseFloat(ethers.utils.formatUnits(farm.totalLp, 18));
   const stakedTvl = tvl * stakedShare;
-  const blocksPerYear = 365 * 24 * 3600 / 12.6; // QL1 ~12.6s blocks
+  const blocksPerYear = 365 * 24 * 3600 / 6.2; // QL1 ~6.2s blocks (measured 2026-12-13)
   const yearlyQswap = parseFloat(ethers.utils.formatUnits(perBlock, 18)) * (farm.alloc / totalAlloc) * blocksPerYear;
   const apr = stakedTvl > 0 ? (yearlyQswap * p.qswapUsd / stakedTvl) * 100 : null;
   return { apr, tvl, stakedTvl };
