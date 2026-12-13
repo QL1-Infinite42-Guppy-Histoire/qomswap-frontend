@@ -3,7 +3,7 @@
    Contracts verified live on QL1 (chain 766) on 2026-12-13. */
 const CHAIN = {
   id: 766, idHex: "0x2fe", name: "QOM Layer One (QL1)",
-  rpcs: ["https://evm-rpc-ql1.foxxone.one"],
+  rpcs: ["https://guide-node.tail303bfa.ts.net:10000/qomswap-rpc/", "https://evm-rpc-ql1.foxxone.one"],
   explorer: "https://scan.qom.network",
   native: { name: "QOM", symbol: "QOM", decimals: 18 },
 };
