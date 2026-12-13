@@ -220,6 +220,174 @@ const I18N = {
     deadline:"Plazo de la transacción", save:"Guardar", confirm:"Confirmar", youReceive:"Recibes (est.)",
     poolPrice:"Precio del pool", searchLock:"Buscar por token o beneficiario" },
 };
+
+/* additional strings */
+Object.assign(I18N.en, {
+  qomPrice:"QOM price", qswapPrice:"QSWAP price", tradingPairs:"Trading pairs", farmStakedTvl:"Farm staked TVL",
+  swapCard:"Trade any QL1 token with 0.3% fees paid to liquidity providers.",
+  farmsCard:"Stake LP tokens and earn QSWAP rewards.", checkFarms:"Check out our farms",
+  airdropCard:"Check your eligibility and claim your airdrop.", infoCard:"Pools, tokens and prices straight from the chain.",
+  explore:"Explore", lpStaked:"LP Staked", qswapSupply:"QSWAP supply", marketCap:"Market cap",
+  noPoolsTitle:"No staking pools are configured",
+  noPoolsBody:"The original QomSwap pools page has an empty pool configuration for QL1, so there are no single-token staking pools to join.",
+  goFarms:"Go to Farms", goSwap:"Go to Swap",
+  infoSub:"Pools and tokens on QomSwap (QL1)", pool:"Pool", reserve:"Reserve", totalSupply:"Total supply",
+  priceNote:"Prices are routed through WQOM/qUSDT pools and can be stale or thin. Market cap uses total supply.",
+  bridgeBody:"The original bridge page is configured for other chains and has no QL1 bridge contract wired in, which is why it errors on QL1.",
+  bridgeBody2:"To move assets between QL1 and other chains, use the bridge operated by your chain or wallet provider, and verify contract addresses independently.",
+  launchpadBody:"No QL1 launchpad contract was found in the original frontend. This page stays disabled instead of imitating a sale flow that cannot settle.",
+  createTokenBody:"The original create-token flow deploys through a factory that is not configured for QL1 in the frontend, so it errors on QL1.",
+  auctionsBody:"The original auctions page targets farm auctions on other chains and has no QL1 auction contract configured.",
+  auctionsBody2:"There is nothing to bid on here. Farms on QL1 are listed under",
+  lockerNote:"Tokens are held by the locker contract until the unlock date. Only the withdrawer can claim them after that.",
+  connectLocks:"Connect wallet to see your locks.", noMyLocks:"No locks for this wallet.",
+  createPool:"Create pool", noPool:"No pool found for this pair.",
+  selectTwo:"" + t("selectTwo") + "",
+  addNote:"Receive LP tokens and earn 0.3% trading fees", removeNote:"Remove liquidity to receive tokens back",
+  swapNote:"Taxed tokens (e.g. HAWKY) may need higher slippage. Approvals are for the exact amount only.",
+  highImpact:"Very high price impact. You may receive much less than the market price.",
+  notEligible:"You are not eligible for this airdrop.", eligible:"You are eligible",
+  checkStatus:"Check your eligibility status", viewTx:"View tx", explorer:"Explorer",
+  harvestWait:"Harvest interval not reached yet.", tokenNotListed:"Token not in list.",
+  loadingLocks:"Loading locks from chain…", loadingFarms:"Loading farms from chain…",
+  loadingPools:"Loading pools…", loadingTokens:"Loading tokens…", searching:"Searching…",
+  invalidAddress:"Enter a valid address.", invalidAmount:"Enter a valid amount.",
+  futureDate:"Unlock date must be in the future.", invalidWithdrawer:"Withdrawer is not a valid address.",
+  tradeInstant:"Trade tokens in an instant", noTokens:"No tokens found.", footerNote:"Community-built frontend for QomSwap on QL1. Not official. Always verify contract addresses before signing.",
+});
+Object.assign(I18N.ja, {
+  qomPrice:"QOM価格", qswapPrice:"QSWAP価格", tradingPairs:"取引ペア数", farmStakedTvl:"ファーム預かり総額",
+  swapCard:"QL1のトークンを取引できます。手数料0.3%は流動性提供者へ。",
+  farmsCard:"LPトークンを預けてQSWAP報酬を稼ぐ。", checkFarms:"ファームを見る",
+  airdropCard:"資格を確認してエアドロップを受け取る。", infoCard:"プール、トークン、価格をチェーンから直接表示。",
+  explore:"見る", lpStaked:"LP預かり", qswapSupply:"QSWAP発行量", marketCap:"時価総額",
+  noPoolsTitle:"ステーキングプールは設定されていません",
+  noPoolsBody:"本家QomSwapのプールページはQL1用の設定が空のため、参加できる単一トークンのステーキングプールはありません。",
+  goFarms:"ファームへ", goSwap:"スワップへ",
+  infoSub:"QomSwap（QL1）のプールとトークン", pool:"プール", reserve:"準備金", totalSupply:"総発行量",
+  priceNote:"価格はWQOM/qUSDTプール経由のため、古い場合や薄い場合があります。時価総額は総発行量で計算。",
+  bridgeBody:"本家のブリッジページは他チェーン用の設定で、QL1のブリッジコントラクトが接続されていないため、QL1ではエラーになります。",
+  bridgeBody2:"QL1と他チェーンの間の移動は、チェーンやウォレット提供者のブリッジを使い、コントラクトアドレスを自分で確認してください。",
+  launchpadBody:"本家フロントエンドにQL1のローンチパッドコントラクトは見つかりませんでした。決済できない販売フローを真似せず、無効のままにしています。",
+  createTokenBody:"本家のトークン作成はQL1用に設定されていないファクトリー経由のため、QL1ではエラーになります。",
+  auctionsBody:"本家のオークションページは他チェーンのファームオークション用で、QL1のオークションコントラクトは設定されていません。",
+  auctionsBody2:"ここで入札できるものはありません。QL1のファームはこちらです",
+  lockerNote:"トークンは解除日までロッカーコントラクトに保管されます。その後は受取人だけが受け取れます。",
+  connectLocks:"ウォレットを接続すると自分のロックが見えます。", noMyLocks:"このウォレットのロックはありません。",
+  createPool:"プールを作成", noPool:"このペアのプールは見つかりません。",
+  selectTwo:"2つのトークンを選んで既存プールを探す",
+  addNote:"LPトークンを受け取り、取引手数料0.3%を稼ぐ", removeNote:"流動性を外してトークンを受け取る",
+  swapNote:"税トークン（HAWKYなど）は高いスリッページが必要な場合があります。承認は必要額だけです。",
+  highImpact:"価格影響が非常に大きいです。市場価格よりかなり少なく受け取る可能性があります。",
+  notEligible:"このエアドロップの資格はありません。", eligible:"資格があります",
+  checkStatus:"資格の状態を確認", viewTx:"取引を見る", explorer:"エクスプローラー",
+  harvestWait:"収穫間隔にまだ達していません。", tokenNotListed:"リストにないトークンです。",
+  loadingLocks:"チェーンからロックを読み込み中…", loadingFarms:"チェーンからファームを読み込み中…",
+  loadingPools:"プールを読み込み中…", loadingTokens:"トークンを読み込み中…", searching:"検索中…",
+  invalidAddress:"有効なアドレスを入力してください。", invalidAmount:"有効な金額を入力してください。",
+  futureDate:"解除日は未来の日付にしてください。", invalidWithdrawer:"受取人のアドレスが有効ではありません。",
+  tradeInstant:"トークンをすぐに取引", noTokens:"トークンが見つかりません。", footerNote:"QL1上のQomSwap向け、コミュニティによる開発のフロントエンドです。公式ではありません。署名前にコントラクトアドレスを必ず確認してください。",
+});
+Object.assign(I18N.zh, {
+  qomPrice:"QOM 价格", qswapPrice:"QSWAP 价格", tradingPairs:"交易对", farmStakedTvl:"农场质押总额",
+  swapCard:"交易任何 QL1 代币，0.3% 手续费归流动性提供者。",
+  farmsCard:"质押 LP 代币赚取 QSWAP 奖励。", checkFarms:"查看农场",
+  airdropCard:"查看资格并领取空投。", infoCard:"直接从链上获取矿池、代币和价格。",
+  explore:"探索", lpStaked:"已质押 LP", qswapSupply:"QSWAP 供应量", marketCap:"市值",
+  noPoolsTitle:"未配置质押矿池",
+  noPoolsBody:"原版 QomSwap 矿池页面对 QL1 的配置为空，因此没有可参与的单币质押矿池。",
+  goFarms:"前往农场", goSwap:"前往兑换",
+  infoSub:"QomSwap (QL1) 的矿池和代币", pool:"矿池", reserve:"储备", totalSupply:"总供应量",
+  priceNote:"价格经 WQOM/qUSDT 矿池路由，可能滞后或流动性薄。市值按总供应量计算。",
+  bridgeBody:"原版跨链桥页面为其他链配置，未连接 QL1 跨链桥合约，因此在 QL1 上会报错。",
+  bridgeBody2:"在 QL1 与其他链之间转移资产时，请使用你的链或钱包提供方的跨链桥，并自行核实合约地址。",
+  launchpadBody:"原版前端中未找到 QL1 Launchpad 合约。此页面保持禁用，不模仿无法结算的销售流程。",
+  createTokenBody:"原版创建代币流程通过未为 QL1 配置的工厂部署，因此在 QL1 上会报错。",
+  auctionsBody:"原版拍卖页面面向其他链的农场拍卖，未配置 QL1 拍卖合约。",
+  auctionsBody2:"这里没有可竞拍的物品。QL1 农场见",
+  lockerNote:"代币由锁仓合约保管至解锁日期，之后只有提取人可以领取。",
+  connectLocks:"连接钱包查看你的锁定。", noMyLocks:"此钱包没有锁定。",
+  createPool:"创建矿池", noPool:"未找到此交易对的矿池。",
+  selectTwo:"选择两个代币查找现有矿池",
+  addNote:"获得 LP 代币并赚取 0.3% 交易费", removeNote:"移除流动性取回代币",
+  swapNote:"征税代币（如 HAWKY）可能需要更高滑点。授权仅限确切金额。",
+  highImpact:"价格影响非常大，你收到的可能远低于市场价。",
+  notEligible:"你没有此空投资格。", eligible:"你有资格",
+  checkStatus:"查看你的资格状态", viewTx:"查看交易", explorer:"浏览器",
+  harvestWait:"尚未达到收获间隔。", tokenNotListed:"代币不在列表中。",
+  loadingLocks:"正在从链上加载锁定…", loadingFarms:"正在从链上加载农场…",
+  loadingPools:"正在加载矿池…", loadingTokens:"正在加载代币…", searching:"搜索中…",
+  invalidAddress:"请输入有效地址。", invalidAmount:"请输入有效金额。",
+  futureDate:"解锁日期必须是未来时间。", invalidWithdrawer:"提取人地址无效。",
+  tradeInstant:"即时交易代币", noTokens:"未找到代币。", footerNote:"QL1 上 QomSwap 的社区开发前端。非官方。签名前请务必核实合约地址。",
+});
+Object.assign(I18N.ko, {
+  qomPrice:"QOM 가격", qswapPrice:"QSWAP 가격", tradingPairs:"거래 쌍", farmStakedTvl:"팜 예치 총액",
+  swapCard:"QL1 토큰을 거래하세요. 수수료 0.3%는 유동성 공급자에게 갑니다.",
+  farmsCard:"LP 토큰을 예치하고 QSWAP 보상을 받으세요.", checkFarms:"팜 보기",
+  airdropCard:"자격을 확인하고 에어드롭을 받으세요.", infoCard:"풀, 토큰, 가격을 체인에서 직접 표시합니다.",
+  explore:"보기", lpStaked:"LP 예치", qswapSupply:"QSWAP 발행량", marketCap:"시가총액",
+  noPoolsTitle:"스테이킹 풀이 설정되지 않았습니다",
+  noPoolsBody:"원본 QomSwap 풀 페이지는 QL1 설정이 비어 있어 참여할 수 있는 단일 토큰 스테이킹 풀이 없습니다.",
+  goFarms:"팜으로", goSwap:"스왑으로",
+  infoSub:"QomSwap(QL1)의 풀과 토큰", pool:"풀", reserve:"준비금", totalSupply:"총 발행량",
+  priceNote:"가격은 WQOM/qUSDT 풀을 거치므로 오래됐거나 얇을 수 있습니다. 시가총액은 총 발행량 기준입니다.",
+  bridgeBody:"원본 브리지 페이지는 다른 체인용으로 설정되어 QL1 브리지 컨트랙트가 연결되지 않아 QL1에서 오류가 납니다.",
+  bridgeBody2:"QL1과 다른 체인 간 이동은 체인이나 지갑 제공자의 브리지를 사용하고 컨트랙트 주소를 직접 확인하세요.",
+  launchpadBody:"원본 프론트엔드에서 QL1 런치패드 컨트랙트를 찾지 못했습니다. 결제할 수 없는 판매 흐름을 흉내 내지 않고 비활성화 상태로 둡니다.",
+  createTokenBody:"원본 토큰 생성은 QL1용으로 설정되지 않은 팩토리를 거치므로 QL1에서 오류가 납니다.",
+  auctionsBody:"원본 경매 페이지는 다른 체인의 팜 경매용이며 QL1 경매 컨트랙트가 설정되지 않았습니다.",
+  auctionsBody2:"여기서 입찰할 것은 없습니다. QL1 팜은 이곳에 있습니다",
+  lockerNote:"토큰은 해제일까지 락커 컨트랙트에 보관되며, 이후에는 수령인만 받을 수 있습니다.",
+  connectLocks:"지갑을 연결하면 내 잠금을 볼 수 있습니다.", noMyLocks:"이 지갑의 잠금이 없습니다.",
+  createPool:"풀 만들기", noPool:"이 쌍의 풀을 찾지 못했습니다.",
+  selectTwo:"토큰 두 개를 선택해 기존 풀 찾기",
+  addNote:"LP 토큰을 받고 거래 수수료 0.3% 벌기", removeNote:"유동성을 제거해 토큰 받기",
+  swapNote:"세금 토큰(HAWKY 등)은 높은 슬리피지가 필요할 수 있습니다. 승인은 정확한 금액만 합니다.",
+  highImpact:"가격 영향이 매우 큽니다. 시장 가격보다 훨씬 적게 받을 수 있습니다.",
+  notEligible:"이 에어드롭 자격이 없습니다.", eligible:"자격이 있습니다",
+  checkStatus:"자격 상태 확인", viewTx:"거래 보기", explorer:"익스플로러",
+  harvestWait:"수확 간격에 아직 도달하지 않았습니다.", tokenNotListed:"목록에 없는 토큰입니다.",
+  loadingLocks:"체인에서 잠금 불러오는 중…", loadingFarms:"체인에서 팜 불러오는 중…",
+  loadingPools:"풀 불러오는 중…", loadingTokens:"토큰 불러오는 중…", searching:"검색 중…",
+  invalidAddress:"유효한 주소를 입력하세요.", invalidAmount:"유효한 금액을 입력하세요.",
+  futureDate:"해제일은 미래여야 합니다.", invalidWithdrawer:"수령인 주소가 유효하지 않습니다.",
+  tradeInstant:"토큰을 즉시 거래", noTokens:"토큰이 없습니다.", footerNote:"QL1 QomSwap용 커뮤니티 개발 프론트엔드입니다. 공식이 아닙니다. 서명 전에 컨트랙트 주소를 꼭 확인하세요.",
+});
+Object.assign(I18N.es, {
+  qomPrice:"Precio QOM", qswapPrice:"Precio QSWAP", tradingPairs:"Pares de trading", farmStakedTvl:"TVL en granjas",
+  swapCard:"Opera cualquier token QL1 con 0.3% de comisión para proveedores de liquidez.",
+  farmsCard:"Deposita tokens LP y gana recompensas QSWAP.", checkFarms:"Ver granjas",
+  airdropCard:"Verifica tu elegibilidad y reclama tu airdrop.", infoCard:"Pools, tokens y precios directos de la cadena.",
+  explore:"Explorar", lpStaked:"LP depositado", qswapSupply:"Suministro QSWAP", marketCap:"Capitalización",
+  noPoolsTitle:"No hay pools de staking configurados",
+  noPoolsBody:"La página de pools original tiene la configuración vacía para QL1, así que no hay pools de un solo token.",
+  goFarms:"Ir a Granjas", goSwap:"Ir a Intercambiar",
+  infoSub:"Pools y tokens en QomSwap (QL1)", pool:"Pool", reserve:"Reserva", totalSupply:"Suministro total",
+  priceNote:"Los precios pasan por pools WQOM/qUSDT y pueden estar desactualizados o ser ilíquidos. La capitalización usa el suministro total.",
+  bridgeBody:"La página de puente original está configurada para otras cadenas y no tiene contrato QL1 conectado, por eso falla en QL1.",
+  bridgeBody2:"Para mover activos entre QL1 y otras cadenas, usa el puente de tu cadena o billetera y verifica las direcciones por tu cuenta.",
+  launchpadBody:"No se encontró contrato launchpad QL1 en el frontend original. Esta página queda deshabilitada en vez de imitar una venta que no puede liquidar.",
+  createTokenBody:"La creación de tokens original usa una fábrica no configurada para QL1, por eso falla en QL1.",
+  auctionsBody:"La página de subastas original es para otras cadenas y no tiene contrato QL1 configurado.",
+  auctionsBody2:"No hay nada que subastar aquí. Las granjas QL1 están en",
+  lockerNote:"Los tokens quedan en el contrato de bloqueo hasta la fecha; después solo el beneficiario puede reclamarlos.",
+  connectLocks:"Conecta tu billetera para ver tus bloqueos.", noMyLocks:"Sin bloqueos para esta billetera.",
+  createPool:"Crear pool", noPool:"No se encontró pool para este par.",
+  selectTwo:"Selecciona dos tokens para buscar un pool existente",
+  addNote:"Recibe tokens LP y gana 0.3% de comisiones", removeNote:"Retira liquidez para recuperar tokens",
+  swapNote:"Tokens con impuesto (ej. HAWKY) pueden necesitar más deslizamiento. Las aprobaciones son por el monto exacto.",
+  highImpact:"Impacto de precio muy alto. Puedes recibir mucho menos que el precio de mercado.",
+  notEligible:"No eres elegible para este airdrop.", eligible:"Eres elegible",
+  checkStatus:"Verifica tu elegibilidad", viewTx:"Ver tx", explorer:"Explorador",
+  harvestWait:"Aún no se alcanza el intervalo de cosecha.", tokenNotListed:"Token no listado.",
+  loadingLocks:"Cargando bloqueos desde la cadena…", loadingFarms:"Cargando granjas desde la cadena…",
+  loadingPools:"Cargando pools…", loadingTokens:"Cargando tokens…", searching:"Buscando…",
+  invalidAddress:"Ingresa una dirección válida.", invalidAmount:"Ingresa un monto válido.",
+  futureDate:"La fecha de desbloqueo debe ser futura.", invalidWithdrawer:"El beneficiario no es válido.",
+  tradeInstant:"Opera tokens al instante", noTokens:"No se encontraron tokens.", footerNote:"Frontend de QomSwap en QL1 desarrollado por la comunidad. No oficial. Verifica siempre las direcciones antes de firmar.",
+});
+
 let lang = localStorage.getItem("qomswap-lang") || (navigator.language || "en").slice(0, 2);
 if (!I18N[lang]) lang = "en";
 function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
@@ -282,7 +450,7 @@ function fmtUnits(bn, decimals, dp) {
 function toast(msg, kind, txHash) {
   const el = document.createElement("div");
   el.className = "toast " + (kind || "");
-  el.innerHTML = esc(msg) + (txHash ? ' <a href="' + CHAIN.explorer + "/tx/" + esc(txHash) + '" target="_blank" rel="noopener">View tx</a>' : "");
+  el.innerHTML = esc(msg) + (txHash ? ' <a href="' + CHAIN.explorer + "/tx/" + esc(txHash) + '" target="_blank" rel="noopener">' + t("viewTx") + '</a>' : "");
   $("#toast-root").appendChild(el);
   setTimeout(() => el.remove(), kind === "error" ? 12000 : 7000);
 }
@@ -468,7 +636,7 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- prices ---------- */
-let priceCache = { qomUsd: null, qswapUsd: null, at: 0 };
+let priceCache = { qomUsd: null, qswapUsd: null, qomUsdInfinite: null, at: 0 };
 async function pairReserves(pairAddr) {
   const c = contract(pairAddr, PAIR_ABI);
   const [t0, t1, r] = await Promise.all([
@@ -489,6 +657,21 @@ async function refreshPrices() {
     const out2 = await rpcCall(() => router.getAmountsOut(ethers.utils.parseUnits("1", 18), [QSWAP, WQOM, QUSDT]));
     priceCache.qswapUsd = parseFloat(ethers.utils.formatUnits(out2[2], 6));
     priceCache.at = Date.now();
+    // QOM price measured on Infinite (42 Chain): QOM/42 and 42/USDT reserves
+    try {
+      const inf = new ethers.providers.StaticJsonRpcProvider("https://evm-rpc.infinitedrive.xyz", 421018);
+      const pairAbi = ["function getReserves() view returns (uint112,uint112,uint32)"];
+      const p42usdt = new ethers.Contract("0xFac6a97837fD3Ef5876E18457eea52415296c613", pairAbi, inf);
+      const pqom42 = new ethers.Contract("0x259c54ee0f0c4a90d11376444dc82f4b9ec19d15", pairAbi, inf);
+      const [ra, rb] = await Promise.all([p42usdt.getReserves(), pqom42.getReserves()]);
+      const usdt = parseFloat(ethers.utils.formatUnits(ra[0], 18));
+      const c42 = parseFloat(ethers.utils.formatUnits(ra[1], 18));
+      const qom = parseFloat(ethers.utils.formatUnits(rb[0], 18));
+      const c42b = parseFloat(ethers.utils.formatUnits(rb[1], 18));
+      if (usdt > 0 && c42 > 0 && qom > 0 && c42b > 0) {
+        priceCache.qomUsdInfinite = (usdt / c42) / (qom / c42b);
+      }
+    } catch (e) { /* keep QL1 price only */ }
     const el = $("#qswap-price");
     if (el && priceCache.qswapUsd) el.textContent = "QSWAP " + fmtUsd(priceCache.qswapUsd);
   } catch (e) { /* keep stale */ }
@@ -556,9 +739,9 @@ async function openTokenSelect(onPick, excludeAddr) {
       '<span><span class="sym">' + esc(t.symbol) + '</span><br><span class="name">' + esc(t.name) + "</span></span>" +
       '<span class="bal">' + (balances[t.address] != null ? esc(balances[t.address]) : "") + "</span></button>").join("");
     if (/^0x[a-fA-F0-9]{40}$/.test(f) && !items.length) {
-      html = '<p class="muted center">Token not in list.</p><button class="btn btn-primary btn-block" id="import-token">Import ' + esc(shortAddr(f)) + "</button>";
+      html = '<p class="muted center">' + t("tokenNotListed") + '</p><button class="btn btn-primary btn-block" id="import-token">Import ' + esc(shortAddr(f)) + "</button>";
     }
-    list.innerHTML = html || '<p class="muted center">No tokens found.</p>';
+    list.innerHTML = html || '<p class="muted center">' + t("noTokens") + '</p>';
     $$(".token-row", list).forEach(row => row.onclick = () => { closeModal(); onPick(tokenByAddress(row.dataset.addr)); });
     const imp = $("#import-token");
     if (imp) imp.onclick = async () => {
@@ -590,7 +773,7 @@ function openSettings() {
     '<div class="setting-row"><span>' + t("slippage") + '</span><span><input id="set-slip" type="number" step="0.1" min="0.01" max="50" value="' + settings.slippage + '"> %</span></div>' +
     '<div class="common-bases">' + [0.1, 0.5, 1, 3, 5].map(v => '<button class="chip" data-slip="' + v + '">' + v + "%</button>").join("") + "</div>" +
     '<div class="setting-row"><span>' + t("deadline") + '</span><span><input id="set-dead" type="number" step="1" min="1" max="180" value="' + settings.deadlineMin + '"> min</span></div>' +
-    '<p class="muted small">Taxed tokens (e.g. HAWKY) may need higher slippage. Approvals are for the exact amount only.</p>' +
+    '<p class="muted small">' + t("swapNote") + '</p>' +
     '<button class="btn btn-primary btn-block" id="set-save">' + t("save") + '</button>');
   $("#m-close").onclick = closeModal;
   $$("[data-slip]").forEach(b => b.onclick = () => { $("#set-slip").value = b.dataset.slip; });
@@ -624,7 +807,7 @@ async function quoteSwap() {
   const amtStr = s.exactIn ? s.amountIn : s.amountOut;
   if (!amtStr) return;
   const amt = parseAmount(amtStr, s.exactIn ? s.from.decimals : s.to.decimals);
-  if (!amt || amt.isZero()) { s.error = "Enter a valid amount."; return; }
+  if (!amt || amt.isZero()) { s.error = t("invalidAmount"); return; }
   try {
     const path = await findPath(s.from, s.to);
     if (!path) { s.error = "No liquidity pair found for " + s.from.symbol + " / " + s.to.symbol + "."; return; }
@@ -671,7 +854,7 @@ async function pageSwap() {
   app.innerHTML =
     '<div class="swap-wrap"><div class="tabs"><a href="#/swap" class="active">⇄ ' + t("swap") + '</a><a href="#/liquidity">💧 ' + t("liquidity") + '</a></div>' +
     '<div class="card"><div class="swap-head"><h2>' + t("swap") + '</h2><button class="icon-btn" id="swap-settings" title="Settings">⚙</button></div>' +
-    '<p class="muted small" style="margin:0 0 16px">Trade tokens in an instant</p>' +
+    '<p class="muted small" style="margin:0 0 16px">' + t("tradeInstant") + '</p>' +
     currencyBox("from", s.from, s.amountIn, null) +
     '<div class="swap-arrow"><button id="swap-flip" title="Flip">⇅</button></div>' +
     currencyBox("to", s.to, s.amountOut, null) +
@@ -727,7 +910,7 @@ async function pageSwap() {
     if (q.impact != null) {
       const cls = q.impact > 5 ? "impact-high" : q.impact > 1 ? "impact-med" : "";
       rows += '<div class="row"><span>' + t("priceImpact") + '</span><span class="' + cls + '">' + q.impact.toFixed(2) + "%</span></div>";
-      if (q.impact > 15) msg.innerHTML = '<div class="warn-box">Very high price impact. You may receive much less than the market price.</div>';
+      if (q.impact > 15) msg.innerHTML = '<div class="warn-box">' + t("highImpact") + '</div>';
     }
     if (q.path.length > 2) rows += '<div class="row"><span>' + t("route") + '</span><span>' + q.path.map(a => { const t = tokenByAddress(a); return t ? esc(t.symbol) : shortAddr(a); }).join(" → ") + "</span></div>";
     det.innerHTML = rows;
@@ -841,7 +1024,7 @@ async function pageLiquidity() {
   app.innerHTML =
     '<div class="swap-wrap" style="max-width:640px"><div class="tabs"><a href="#/swap">⇄ ' + t("swap") + '</a><a href="#/liquidity" class="active">💧 ' + t("liquidity") + '</a></div>' +
     '<div class="card"><div class="swap-head"><h2>' + t("yourLiquidity") + '</h2></div>' +
-    '<p class="muted small">Remove liquidity to receive tokens back</p>' +
+    '<p class="muted small">' + t("removeNote") + '</p>' +
     '<div id="positions"><p class="muted center"><span class="spinner"></span> Loading positions…</p></div>' +
     '<a class="btn btn-primary btn-block" href="#/add" style="display:block;text-align:center;margin-top:16px">+ ' + t("addLiquidity") + '</a>' +
     '<p class="center" style="margin-top:16px"><a href="#/find">' + t("importOther") + '</a></p></div></div>';
@@ -884,7 +1067,7 @@ async function pageAdd(params) {
   app.innerHTML =
     '<div class="swap-wrap"><p><a href="#/liquidity">← ' + t("back") + '</a></p><div class="card">' +
     '<div class="swap-head"><h2>' + t("addLiquidity") + '</h2><button class="icon-btn" id="liq-settings">⚙</button></div>' +
-    '<p class="muted small">Receive LP tokens and earn 0.3% trading fees</p>' +
+    '<p class="muted small">' + t("addNote") + '</p>' +
     currencyBox("la", s.a, s.amtA, null) +
     '<div class="swap-arrow"><button disabled>+</button></div>' +
     currencyBox("lb", s.b, s.amtB, null) +
@@ -1067,7 +1250,7 @@ function pageFind() {
   const app = $("#app");
   function draw(result) {
     app.innerHTML = '<div class="swap-wrap"><p><a href="#/liquidity">← ' + t("back") + '</a></p><div class="card">' +
-      "<h2>" + t("importPool") + "</h2><p class=\"muted small\">Select two tokens to find an existing pool</p>" +
+      "<h2>" + t("importPool") + "</h2><p class=\"muted small\">" + t("selectTwo") + "</p>" +
       '<div class="currency-box"><div class="currency-top"><button class="token-select" id="find-a">' + tokenIcon(a) + esc(a.symbol) + " ▾</button></div></div>" +
       '<div class="swap-arrow"><button disabled>+</button></div>' +
       '<div class="currency-box"><div class="currency-top"><button class="token-select" id="find-b">' + tokenIcon(b) + esc(b.symbol) + " ▾</button></div></div>" +
@@ -1081,8 +1264,8 @@ function pageFind() {
     try {
       const pair = await getPairAddr(wrapAddr(a), wrapAddr(b));
       if (!pair) {
-        box.innerHTML = '<div class="warn-box">No pool found for this pair.</div>' +
-          '<a class="btn btn-primary btn-block" style="display:block;text-align:center" href="#/add/' + esc(a.address) + "/" + esc(b.address) + '">Create pool</a>';
+        box.innerHTML = '<div class="warn-box">' + t("noPool") + '</div>' +
+          '<a class="btn btn-primary btn-block" style="display:block;text-align:center" href="#/add/' + esc(a.address) + "/" + esc(b.address) + '">' + t("createPool") + '</a>';
         return;
       }
       const pr = await pairReserves(pair);
@@ -1145,7 +1328,7 @@ async function farmApr(farm, totalAlloc, perBlock) {
 async function pageFarms() {
   const app = $("#app");
   app.innerHTML = '<h1 class="page-title">🌾 ' + t("farms") + '</h1><p class="page-sub">' + t("farmsSub") + '</p>' +
-    '<div id="farm-list"><p class="muted center"><span class="spinner"></span> Loading farms from chain…</p></div>';
+    '<div id="farm-list"><p class="muted center"><span class="spinner"></span> ' + t("loadingFarms") + '</p></div>';
   try {
     const { farms, totalAlloc, perBlock } = await loadFarms();
     const chef = contract(CONTRACTS.masterChef, CHEF_ABI);
@@ -1174,8 +1357,8 @@ async function pageFarms() {
       '<div class="farm-actions">' +
       '<div class="action-box"><div class="label">QSWAP ' + t("earned") + '</div><div class="amount">' + (pending ? fmtUnits(pending, 18) : "0") + "</div>" +
       '<button class="btn btn-primary" data-harvest="' + f.pid + '"' + (!pending || pending.isZero() || canHarvest === false ? " disabled" : "") + '">' + t("harvest") + '</button>' +
-      (canHarvest === false && pending && !pending.isZero() ? '<div class="muted small" style="margin-top:8px">Harvest interval not reached yet.</div>' : "") + "</div>" +
-      '<div class="action-box"><div class="label">' + esc(f.t0.symbol) + "-" + esc(f.t1.symbol) + ' LP Staked</div><div class="amount">' + fmtUnits(staked, 18) + "</div>" +
+      (canHarvest === false && pending && !pending.isZero() ? '<div class="muted small" style="margin-top:8px">' + t("harvestWait") + '</div>' : "") + "</div>" +
+      '<div class="action-box"><div class="label">' + esc(f.t0.symbol) + "-" + esc(f.t1.symbol) + ' ' + t("lpStaked") + '</div><div class="amount">' + fmtUnits(staked, 18) + "</div>" +
       (wallet.account
         ? '<button class="btn" data-unstake="' + f.pid + '"' + (staked.isZero() ? " disabled" : "") + ">−</button> " +
           '<button class="btn btn-secondary" data-stake="' + f.pid + '">' + t("stake") + '</button>' +
@@ -1207,7 +1390,7 @@ function openStakeModal(card, isStake) {
     '<input class="currency-input" id="stake-amt" inputmode="decimal" placeholder="0.0"></div>' +
     '<div class="currency-bottom"><span></span><span>Balance: ' + fmtUnits(maxBal, 18) + '<button class="max-btn" id="stake-max">' + t("max") + '</button></span></div></div>' +
     '<div class="pct-row">' + [25, 50, 75, 100].map(v => '<button class="chip" data-pct="' + v + '">' + v + "%</button>").join("") + "</div>" +
-    '<button class="btn btn-primary btn-block" id="stake-confirm">Confirm</button>');
+    '<button class="btn btn-primary btn-block" id="stake-confirm">' + t("confirm") + '</button>');
   $("#m-close").onclick = closeModal;
   $("#stake-max").onclick = () => { $("#stake-amt").value = ethers.utils.formatUnits(maxBal, 18); };
   $$("[data-pct]").forEach(b => b.onclick = () => {
@@ -1215,7 +1398,7 @@ function openStakeModal(card, isStake) {
   });
   $("#stake-confirm").onclick = async () => {
     const amt = parseAmount($("#stake-amt").value, 18);
-    if (!amt || amt.isZero()) { toast("Enter a valid amount.", "error"); return; }
+    if (!amt || amt.isZero()) { toast(t("invalidAmount"), "error"); return; }
     if (amt.gt(maxBal)) { toast("Amount exceeds balance.", "error"); return; }
     closeModal();
     await farmTx(f.pid, isStake ? "stake" : "unstake", amt, f.lpAddr);
@@ -1255,15 +1438,15 @@ async function pagePools() {
     const supply = await rpcCall(() => qswap.totalSupply());
     const body = $("#pool-body"); if (!body) return;
     body.innerHTML =
-      '<div class="card"><h3 style="margin-top:0">No staking pools are configured</h3>' +
-      '<p class="muted">The original QomSwap pools page has an empty pool configuration for QL1, so there are no single-token staking pools to join. ' +
-      'Earning is available through <a href="#/farms">Farms</a> (stake LP tokens, earn QSWAP).</p>' +
+      '<div class="card"><h3 style="margin-top:0">' + t("noPoolsTitle") + '</h3>' +
+      '<p class="muted">' + t("noPoolsBody") + ' ' +
+      '<a href="#/farms">' + t("farms") + '</a></p>' +
       '<div class="farm-stats">' +
-      '<div class="stat"><div class="label">QSWAP price</div><div class="value">' + fmtUsd(p.qswapUsd) + "</div></div>" +
-      '<div class="stat"><div class="label">QSWAP supply</div><div class="value">' + fmtUnits(supply, 18, 0) + "</div></div>" +
-      '<div class="stat"><div class="label">Market cap</div><div class="value">' +
+      '<div class="stat"><div class="label">' + t("qswapPrice") + '</div><div class="value">' + fmtUsd(p.qswapUsd) + "</div></div>" +
+      '<div class="stat"><div class="label">' + t("qswapSupply") + '</div><div class="value">' + fmtUnits(supply, 18, 0) + "</div></div>" +
+      '<div class="stat"><div class="label">' + t("marketCap") + '</div><div class="value">' +
       (p.qswapUsd ? fmtUsd(p.qswapUsd * parseFloat(ethers.utils.formatUnits(supply, 18))) : "—") + "</div></div></div>" +
-      '<a class="btn btn-primary" href="#/farms">Go to Farms</a></div>';
+      '<a class="btn btn-primary" href="#/farms">' + t("goFarms") + '</a></div>';
   } catch (e) {
     const body = $("#pool-body");
     if (body) body.innerHTML = '<div class="error-box">' + esc(friendlyError(e)) + "</div>";
@@ -1278,12 +1461,12 @@ async function pageHome() {
     "<p>" + t("heroSub") + "</p>" +
     '<a class="btn btn-primary" href="#/swap" style="padding:16px 32px;font-size:18px">' + t("tradeNow") + '</a> ' +
     '<a class="btn" href="#/farms" style="padding:16px 32px;font-size:18px">' + t("earnNow") + '</a></div>' +
-    '<div class="stat-cards" id="home-stats"><div class="card"><div class="stat"><div class="label">Loading</div><div class="value"><span class="spinner"></span></div></div></div></div>' +
+    '<div class="stat-cards" id="home-stats"><div class="card"><div class="stat"><div class="label">' + t("loading") + '</div><div class="value"><span class="spinner"></span></div></div></div></div>' +
     '<div class="feature-grid">' +
-    '<div class="card"><h3>Swap</h3><p class="muted">Trade any QL1 token with 0.3% fees paid to liquidity providers.</p><a href="#/swap">Swap →</a></div>' +
-    '<div class="card"><h3>Farms</h3><p class="muted">Stake LP tokens and earn QSWAP rewards.</p><a href="#/farms">Check out our farms →</a></div>' +
-    '<div class="card"><h3>Airdrop</h3><p class="muted">Check your eligibility and claim your airdrop.</p><a href="#/airdrop">Claim →</a></div>' +
-    '<div class="card"><h3>Info</h3><p class="muted">Pools, tokens and prices straight from the chain.</p><a href="#/info">Explore →</a></div></div>';
+    '<div class="card"><h3>' + t("swap") + '</h3><p class="muted">' + t("swapCard") + '</p><a href="#/swap">' + t("swap") + ' →</a></div>' +
+    '<div class="card"><h3>' + t("farms") + '</h3><p class="muted">' + t("farmsCard") + '</p><a href="#/farms">' + t("checkFarms") + ' →</a></div>' +
+    '<div class="card"><h3>' + t("airdrop") + '</h3><p class="muted">' + t("airdropCard") + '</p><a href="#/airdrop">' + t("claim") + ' →</a></div>' +
+    '<div class="card"><h3>' + t("info") + '</h3><p class="muted">' + t("infoCard") + '</p><a href="#/info">' + t("explore") + ' →</a></div></div>';
   try {
     const [p, pairsLen, chef] = await Promise.all([
       refreshPrices(),
@@ -1297,10 +1480,10 @@ async function pageHome() {
       farmTvl = infos.reduce((sum, i) => sum + (i && i.stakedTvl ? i.stakedTvl : 0), 0);
     }
     el.innerHTML =
-      '<div class="card"><div class="stat"><div class="label">QOM price</div><div class="value">' + fmtUsd(p.qomUsd) + "</div></div></div>" +
-      '<div class="card"><div class="stat"><div class="label">QSWAP price</div><div class="value">' + fmtUsd(p.qswapUsd) + "</div></div></div>" +
-      '<div class="card"><div class="stat"><div class="label">Trading pairs</div><div class="value">' + pairsLen.toString() + "</div></div></div>" +
-      '<div class="card"><div class="stat"><div class="label">Farm staked TVL</div><div class="value">' + (farmTvl != null ? fmtUsd(farmTvl) : "—") + "</div></div></div>";
+      '<div class="card"><div class="stat"><div class="label">' + t("qomPrice") + '</div><div class="value">' + fmtUsd(p.qomUsdInfinite || p.qomUsd) + "</div></div></div>" +
+      '<div class="card"><div class="stat"><div class="label">' + t("qswapPrice") + '</div><div class="value">' + fmtUsd(p.qswapUsd) + "</div></div></div>" +
+      '<div class="card"><div class="stat"><div class="label">' + t("tradingPairs") + '</div><div class="value">' + pairsLen.toString() + "</div></div></div>" +
+      '<div class="card"><div class="stat"><div class="label">' + t("farmStakedTvl") + '</div><div class="value">' + (farmTvl != null ? fmtUsd(farmTvl) : "—") + "</div></div></div>";
   } catch (e) {
     const el = $("#home-stats");
     if (el) el.innerHTML = '<div class="error-box">Could not load stats: ' + esc(friendlyError(e)) + "</div>";
@@ -1308,7 +1491,7 @@ async function pageHome() {
 }
 async function pageInfo() {
   const app = $("#app");
-  app.innerHTML = '<h1 class="page-title">📊 ' + t("info") + '</h1><p class="page-sub">Pools and tokens on QomSwap (QL1)</p>' +
+  app.innerHTML = '<h1 class="page-title">📊 ' + t("info") + '</h1><p class="page-sub">' + t("infoSub") + '</p>' +
     '<div class="tabs"><a href="#/info" class="active">' + t("pools") + '</a><a href="#/info/tokens">' + t("token") + '</a></div>' +
     '<div id="info-body"><p class="muted center"><span class="spinner"></span> Loading pools from chain…</p></div>';
   try {
@@ -1330,7 +1513,7 @@ async function pageInfo() {
     }));
     rows.sort((x, y) => (y.tvl || 0) - (x.tvl || 0));
     const body = $("#info-body"); if (!body) return;
-    body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Pool</th><th>Liquidity</th><th>Reserve</th><th>Reserve</th><th></th></tr></thead><tbody>' +
+    body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>' + t("pool") + '</th><th>' + t("tvl") + '</th><th>' + t("reserve") + '</th><th>' + t("reserve") + '</th><th></th></tr></thead><tbody>' +
       rows.map(r => "<tr><td><strong>" + esc(r.a.symbol) + " / " + esc(r.b.symbol) + '</strong> <span class="muted small">' + shortAddr(r.pair) + "</span></td>" +
         "<td>" + fmtUsd(r.tvl) + "</td>" +
         "<td>" + fmtNum(r.r0) + " " + esc(r.t0 ? r.t0.symbol : "") + "</td>" +
@@ -1345,7 +1528,7 @@ async function pageInfo() {
 }
 async function pageInfoTokens() {
   const app = $("#app");
-  app.innerHTML = '<h1 class="page-title">📊 ' + t("info") + '</h1><p class="page-sub">Pools and tokens on QomSwap (QL1)</p>' +
+  app.innerHTML = '<h1 class="page-title">📊 ' + t("info") + '</h1><p class="page-sub">' + t("infoSub") + '</p>' +
     '<div class="tabs"><a href="#/info">' + t("pools") + '</a><a href="#/info/tokens" class="active">' + t("token") + '</a></div>' +
     '<div id="info-body"><p class="muted center"><span class="spinner"></span> Loading token prices…</p></div>';
   try {
@@ -1360,12 +1543,12 @@ async function pageInfoTokens() {
     }));
     rows.sort((x, y) => (y.mcap || 0) - (x.mcap || 0));
     const body = $("#info-body"); if (!body) return;
-    body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Token</th><th>Price</th><th>Total supply</th><th>Market cap</th><th></th></tr></thead><tbody>' +
+    body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>' + t("token") + '</th><th>' + t("price") + '</th><th>' + t("totalSupply") + '</th><th>' + t("marketCap") + '</th><th></th></tr></thead><tbody>' +
       rows.map(r => "<tr><td>" + tokenIcon(r.t) + " <strong>" + esc(r.t.symbol) + '</strong> <span class="muted small">' + esc(r.t.name) + "</span></td>" +
         "<td>" + fmtUsd(r.price) + "</td><td>" + (r.supplyNum != null ? fmtNum(r.supplyNum, 0) : "—") + "</td>" +
         "<td>" + fmtUsd(r.mcap) + '</td><td><a href="' + CHAIN.explorer + "/address/" + esc(r.t.address) + '" target="_blank" rel="noopener">Explorer</a></td></tr>').join("") +
       "</tbody></table></div>" +
-      '<p class="muted small" style="margin-top:12px">Prices are routed through WQOM/qUSDT pools and can be stale or thin. Market cap uses total supply.</p>';
+      '<p class="muted small" style="margin-top:12px">' + t("priceNote") + '</p>';
   } catch (e) {
     const body = $("#info-body");
     if (body) body.innerHTML = '<div class="error-box">' + esc(friendlyError(e)) + "</div>";
@@ -1376,14 +1559,14 @@ async function pageInfoTokens() {
 async function pageAirdrop() {
   const app = $("#app");
   app.innerHTML = '<div class="swap-wrap"><div class="card center"><h2>🪂 ' + t("airdrop") + '</h2>' +
-    '<p class="muted">Check your eligibility status</p>' +
+    '<p class="muted">' + t("checkStatus") + '</p>' +
     '<input class="search-input" id="air-addr" placeholder="0x… wallet address" value="' + esc(wallet.account || "") + '">' +
     '<div id="air-result" style="margin-top:16px"></div>' +
     '<button class="btn btn-primary btn-block" id="air-check" style="margin-top:16px">' + t("checkEligibility") + '</button></div></div>';
   async function check() {
     const addr = $("#air-addr").value.trim();
     const box = $("#air-result");
-    if (!ethers.utils.isAddress(addr)) { box.innerHTML = '<div class="error-box">Enter a valid address.</div>'; return; }
+    if (!ethers.utils.isAddress(addr)) { box.innerHTML = '<div class="error-box">' + t("invalidAddress") + '</div>'; return; }
     box.innerHTML = '<p class="muted"><span class="spinner"></span> Checking…</p>';
     try {
       const c = contract(CONTRACTS.airdrop, AIRDROP_ABI);
@@ -1392,7 +1575,7 @@ async function pageAirdrop() {
       const tok = tokenByAddress(tokenAddr);
       const sym = tok ? tok.symbol : shortAddr(tokenAddr);
       if (eligible.isZero()) {
-        box.innerHTML = '<p>You are not eligible for this airdrop.</p>';
+        box.innerHTML = '<p>' + t("notEligible") + '</p>';
       } else if (claimed) {
         box.innerHTML = '<p>Already claimed: <strong>' + fmtUnits(eligible, tok ? tok.decimals : 18) + " " + esc(sym) + "</strong></p>";
       } else {
@@ -1420,13 +1603,13 @@ async function pageAirdrop() {
 }
 function deadPage(title, bodyHtml) {
   $("#app").innerHTML = '<div class="swap-wrap"><div class="card"><h2>' + esc(title) + "</h2>" + bodyHtml +
-    '<p style="margin-top:20px"><a class="btn btn-primary" href="#/swap">Go to Swap</a></p></div></div>';
+    '<p style="margin-top:20px"><a class="btn btn-primary" href="#/swap">' + t("goSwap") + '</a></p></div></div>';
 }
 function pageBridge() {
-  deadPage("Bridge",
-    '<div class="warn-box">The bridge in the original QomSwap frontend is configured for other chains (Bitgert / BSC / Core) and has no QL1 bridge contract wired in. ' +
-    "That is why it errors on QL1. No bridge contract for QL1 was found in the original frontend, so this page does not offer bridging rather than sending you into a broken flow.</div>" +
-    '<p class="muted">To move assets between QL1 and other chains, use the bridge operated by your chain or wallet provider, and verify contract addresses independently.</p>');
+  deadPage(t("bridge"),
+    '<div class="warn-box">' + t("bridgeBody") + ' ' +
+    "</div>" +
+    '<p class="muted">' + t("bridgeBody2") + '</p>');
 }
 async function loadLocks() {
   const c = contract(CONTRACTS.locker, LOCKER_ABI);
@@ -1462,7 +1645,7 @@ async function pageLocks() {
   app.innerHTML = '<h1 class="page-title">🔒 ' + t("locks") + '</h1><p class="page-sub">' + t("lockerSub") + '</p>' +
     '<div class="tabs"><a href="#/locks" class="active">' + t("allLocks") + '</a><a href="#/locks/mine">' + t("myLocks") + '</a><a href="#/locks/create">' + t("createLock") + '</a></div>' +
     '<input class="search-input" id="lock-search" placeholder="' + t("searchLock") + '" style="max-width:560px;margin-bottom:16px">' +
-    '<div id="lock-list"><p class="muted center"><span class="spinner"></span> Loading locks from chain…</p></div>';
+    '<div id="lock-list"><p class="muted center"><span class="spinner"></span> ' + t("loadingLocks") + '</p></div>';
   try {
     const locks = await loadLocks();
     const metas = {};
@@ -1515,7 +1698,7 @@ async function pageLocksMine() {
     '<div class="tabs"><a href="#/locks">' + t("allLocks") + '</a><a href="#/locks/mine" class="active">' + t("myLocks") + '</a><a href="#/locks/create">' + t("createLock") + '</a></div>' +
     '<div id="lock-list">' + (wallet.account
       ? '<p class="muted center"><span class="spinner"></span> Loading your locks…</p>'
-      : '<p class="muted center">Connect wallet to see your locks.</p><p class="center"><button class="btn btn-primary" id="lock-connect">Connect Wallet</button></p>') + "</div>";
+      : '<p class="muted center">' + t("connectLocks") + '</p><p class="center"><button class="btn btn-primary" id="lock-connect">Connect Wallet</button></p>') + "</div>";
   const cb = $("#lock-connect"); if (cb) cb.onclick = connectWallet;
   if (!wallet.account) return;
   try {
@@ -1528,7 +1711,7 @@ async function pageLocksMine() {
     const metas = {};
     await Promise.all([...new Set(locks.map(l => l.token.toLowerCase()))].map(async a => { metas[a] = await lockTokenMeta(a); }));
     const box = $("#lock-list"); if (!box) return;
-    if (!locks.length) { box.innerHTML = '<p class="muted center">No locks for this wallet.</p>'; return; }
+    if (!locks.length) { box.innerHTML = '<p class="muted center">' + t("noMyLocks") + '</p>'; return; }
     const now = Math.floor(Date.now() / 1000);
     box.innerHTML = locks.reverse().map(l => {
       const meta = metas[l.token.toLowerCase()];
@@ -1548,7 +1731,7 @@ async function pageLockCreate() {
   let token = tokenByAddress(QSWAP);
   app.innerHTML = '<div class="swap-wrap"><div class="tabs"><a href="#/locks">' + t("allLocks") + '</a><a href="#/locks/mine">' + t("myLocks") + '</a><a href="#/locks/create" class="active">' + t("createLock") + '</a></div>' +
     '<div class="card"><h2 style="margin-top:0">' + t("createLock") + '</h2>' +
-    '<p class="muted small">Tokens are held by the locker contract until the unlock date. Only the withdrawer can claim them after that.</p>' +
+    '<p class="muted small">' + t("lockerNote") + '</p>' +
     '<div id="lock-form"></div></div></div>';
   let fee = null, balance = null;
   function draw() {
@@ -1584,10 +1767,10 @@ async function pageLockCreate() {
     const withdrawer = (form.dataset.withdrawer || "").trim() || wallet.account;
     const unlockTs = form.dataset.date ? Math.floor(new Date(form.dataset.date).getTime() / 1000) : 0;
     const msg = $("#lock-msg");
-    if (!amt || amt.isZero()) { msg.innerHTML = '<div class="error-box">Enter a valid amount.</div>'; return; }
+    if (!amt || amt.isZero()) { msg.innerHTML = '<div class="error-box">' + t("invalidAmount") + '</div>'; return; }
     if (balance && amt.gt(balance)) { msg.innerHTML = '<div class="error-box">Amount exceeds your ' + esc(token.symbol) + " balance.</div>"; return; }
-    if (!ethers.utils.isAddress(withdrawer)) { msg.innerHTML = '<div class="error-box">Withdrawer is not a valid address.</div>'; return; }
-    if (!unlockTs || unlockTs <= Math.floor(Date.now() / 1000)) { msg.innerHTML = '<div class="error-box">Unlock date must be in the future.</div>'; return; }
+    if (!ethers.utils.isAddress(withdrawer)) { msg.innerHTML = '<div class="error-box">' + t("invalidWithdrawer") + '</div>'; return; }
+    if (!unlockTs || unlockTs <= Math.floor(Date.now() / 1000)) { msg.innerHTML = '<div class="error-box">' + t("futureDate") + '</div>'; return; }
     const btn = $("#lock-btn"); btn.disabled = true;
     try {
       if (fee == null) fee = await rpcCall(() => contract(CONTRACTS.locker, LOCKER_ABI).lockFee());
@@ -1610,20 +1793,20 @@ async function pageLockCreate() {
   loadBalance();
 }
 function pageLaunchpad() {
-  deadPage("Launchpad",
-    '<div class="warn-box">The original launchpad is configured for other chains; its sale contracts are not deployed on QL1 (checked on-chain 2026-12-13), so contributing from qomswap.com on QL1 fails.</div>' +
-    '<p class="muted">No QL1 launchpad contract was found in the original frontend. This page stays disabled instead of imitating a sale flow that cannot settle.</p>');
+  deadPage(t("launchpad"),
+    '<div class="warn-box">' + t("launchpadBody") + '</div>' +
+    '');
 }
 function pageCreateToken() {
-  deadPage("Create Token",
-    '<div class="warn-box">The original create-token flow deploys through a factory that is not configured for QL1 in the frontend, so it errors on QL1.</div>' +
-    '<p class="muted">Deploying a token is a contract deployment with lasting consequences (supply, ownership, tax settings). ' +
-    "Use a verified token factory or deploy audited bytecode with your own wallet, then import the token in Swap by pasting its address.</p>");
+  deadPage(t("createToken"),
+    '<div class="warn-box">' + t("createTokenBody") + '</div>' +
+    '<p class="muted">' +
+    "</p>");
 }
 function pageAuctions() {
-  deadPage("Auctions",
-    '<div class="warn-box">The original auctions page targets farm auctions on other chains and has no QL1 auction contract configured.</div>' +
-    '<p class="muted">There is nothing to bid on here. Farms on QL1 are listed under <a href="#/farms">Farms</a>.</p>');
+  deadPage(t("auctions"),
+    '<div class="warn-box">' + t("auctionsBody") + '</div>' +
+    '<p class="muted">' + t("auctionsBody2") + ' <a href="#/farms">' + t("farms") + '</a>.</p>');
 }
 
 /* ---------- router ---------- */
