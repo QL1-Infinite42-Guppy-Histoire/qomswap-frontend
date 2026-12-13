@@ -1342,14 +1342,23 @@ async function loadFarms() {
 async function farmApr(farm, totalAlloc, perBlock) {
   const p = await refreshPrices();
   if (!p.qomUsd || !p.qswapUsd || farm.totalLp.isZero()) return null;
-  // LP value: price both sides via WQOM/qUSDT anchors where possible
-  const [p0, p1] = await Promise.all([tokenUsdPrice(farm.t0), tokenUsdPrice(farm.t1)]);
-  let tvl = null;
+  // Match original frontend: liquidity = quote-token side x2.
+  // Quote is qUSDT for the WQOM/qUSDT farm, WQOM for every other farm.
   const r0 = parseFloat(ethers.utils.formatUnits(farm.pr.reserve0, farm.t0.decimals));
   const r1 = parseFloat(ethers.utils.formatUnits(farm.pr.reserve1, farm.t1.decimals));
-  if (p0 && p1) tvl = r0 * p0 + r1 * p1;
-  else if (p0) tvl = r0 * p0 * 2;
-  else if (p1) tvl = r1 * p1 * 2;
+  const isWqom = t => t.address && t.address.toLowerCase() === WQOM.toLowerCase();
+  const isQusdt = t => t.address && t.address.toLowerCase() === QUSDT.toLowerCase();
+  let tvl = null;
+  if ((isWqom(farm.t0) && isQusdt(farm.t1)) || (isQusdt(farm.t0) && isWqom(farm.t1))) {
+    tvl = (isQusdt(farm.t0) ? r0 : r1) * 2;
+  } else if (isWqom(farm.t0)) tvl = r0 * p.qomUsd * 2;
+  else if (isWqom(farm.t1)) tvl = r1 * p.qomUsd * 2;
+  if (!tvl) {
+    const [p0, p1] = await Promise.all([tokenUsdPrice(farm.t0), tokenUsdPrice(farm.t1)]);
+    if (p0 && p1) tvl = r0 * p0 + r1 * p1;
+    else if (p0) tvl = r0 * p0 * 2;
+    else if (p1) tvl = r1 * p1 * 2;
+  }
   if (!tvl) return null;
   const stakedShare = parseFloat(ethers.utils.formatUnits(farm.stakedLp, 18)) / parseFloat(ethers.utils.formatUnits(farm.totalLp, 18));
   const stakedTvl = tvl * stakedShare;
